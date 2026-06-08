@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>TOEIC 800 PRO・特化型ドリル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1a1a1a; --ink-2:#444; --muted:#888; --muted-2:#aaa;
+  --line:#ececec; --line-2:#f5f5f5; --line-3:#fafafa;
+  --soft-blue:#dbe9f4; --soft-blue-2:#b8d4e3;
+  --soft-green:#dcecd8; --soft-green-2:#9fc99a;
+  --accent-red:#e85a4f; --accent-red-soft:#fde4e2;
+  --r:14px; --r-sm:8px; --r-pill:999px;
+  --shadow:0 1px 0 rgba(0,0,0,.02), 0 8px 24px -16px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans JP","-apple-system",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+body{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;letter-spacing:inherit}
+.app{max-width:680px;margin:0 auto;padding:14px 14px 80px}
+
+/* ===== Header ===== */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand h1{font-weight:800;font-size:22px;margin:0;letter-spacing:-.025em}
+.brand h1 .accent{color:var(--accent-red)}
+.brand .sub{font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:.08em;margin-top:2px;display:block;text-transform:uppercase}
+.brand .tag{font-size:10px;letter-spacing:.12em;color:#fff;background:var(--ink);padding:5px 11px;border-radius:99px;font-weight:700}
+
+/* ===== Main Tabs (3 modes) ===== */
+.main-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;background:var(--line-2);padding:5px;border-radius:12px}
+.main-tabs button{padding:11px 6px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink-2);text-align:center;line-height:1.2}
+.main-tabs button .em{font-size:18px;display:block;margin-bottom:3px;line-height:1}
+.main-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.main-tabs button.on .em{filter:none}
+.main-tabs button:not(.on) .em{filter:grayscale(.3) opacity(.85)}
+
+/* ===== Mode Banner ===== */
+.mode-banner{background:linear-gradient(135deg, var(--ink) 0%, #333 100%);color:#fff;border-radius:var(--r);padding:14px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative}
+.mode-banner .label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.mode-banner h2{font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em}
+.mode-banner .sub{font-size:11px;opacity:.75;margin-top:3px}
+.mode-banner .stats{text-align:right;font-size:11px;opacity:.9;line-height:1.5;flex-shrink:0;margin-left:12px}
+.mode-banner .stats b{display:block;font-size:18px;font-weight:700}
+.mode-banner.vocab{background:linear-gradient(135deg,#3b6cb3 0%,#5b8def 100%)}
+.mode-banner.grammar{background:linear-gradient(135deg,#1f8a6e 0%,#3ec9a7 100%)}
+.mode-banner.listen{background:linear-gradient(135deg,#d04438 0%,#e85a4f 100%)}
+
+/* ===== Settings ===== */
+.settings{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:var(--line-2);border-radius:var(--r-sm);margin-bottom:10px;font-size:11px;color:var(--muted)}
+.settings .left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.settings .toggle{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.settings .toggle .sw{display:inline-block;width:26px;height:14px;background:#d8d8d8;border-radius:99px;position:relative}
+.settings .toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:left .2s}
+.settings .toggle input{display:none}
+.settings .toggle input:checked + .sw{background:var(--soft-green-2)}
+.settings .toggle input:checked + .sw::after{left:13px}
+.settings select{font:inherit;background:#fff;border:1px solid var(--line);border-radius:4px;padding:2px 5px;font-size:11px;color:var(--ink)}
+.settings .reset{font-size:10.5px;color:var(--accent-red);border:1px solid var(--accent-red-soft);padding:3px 8px;border-radius:99px;background:#fff;font-weight:600}
+
+.voice-info{font-size:9.5px;color:var(--muted);text-align:center;margin-bottom:10px}
+
+/* ===== Vocab Card ===== */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.vocab-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:12px}
+.vocab-meta .streak .pip{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block;margin-left:3px}
+.vocab-meta .streak .pip.on{background:var(--soft-green-2)}
+.vocab-meta .streak .label{font-size:10px;margin-right:4px;text-transform:uppercase}
+.vocab-meta .timer{font-variant-numeric:tabular-nums;font-weight:500;font-size:11px}
+.vocab-meta .timer.warn{color:var(--accent-red)}
+
+.wordwrap{text-align:center;padding:6px 6px 10px;margin-bottom:12px}
+.word-line{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.bookmark{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;color:#ccc;background:#fff;flex-shrink:0}
+.bookmark.on{color:#fff;background:var(--accent-red);border-color:var(--accent-red)}
+.bookmark svg{width:14px;height:14px}
+.word{font-weight:700;font-size:clamp(28px,7vw,38px);line-height:1.05;letter-spacing:-.025em;word-break:break-word}
+.wordrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.pos{font-size:12px;color:var(--muted);font-style:italic}
+.speak{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;color:var(--ink-2);background:#fff}
+.speak svg{width:14px;height:14px}
+
+.prompt{text-align:center;font-size:10.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.05em;font-weight:600;text-transform:uppercase}
+
+.choices{display:grid;gap:6px}
+.choice{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:12px 13px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);font-size:13.5px;line-height:1.45}
+.choice .idx{font-weight:700;color:var(--muted);min-width:18px}
+.choice.correct{background:var(--soft-green);border-color:var(--soft-green-2);color:#1f3d1d}
+.choice.correct .idx{color:var(--soft-green-2)}
+.choice.wrong{background:var(--accent-red-soft);border-color:var(--accent-red);color:#5a1a14}
+.choice.wrong .idx{color:var(--accent-red)}
+.choice:disabled{cursor:default}
+
+.result{margin-top:12px;display:none}
+.result.show{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.verdict{padding:9px 13px;border-radius:var(--r-sm);font-size:13.5px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between}
+.verdict.ok{background:var(--soft-green);color:#1f3d1d}
+.verdict.ng{background:var(--accent-red-soft);color:var(--accent-red)}
+.verdict .meaning{font-size:11.5px;font-weight:500;color:inherit}
+.verdict.ng .meaning{color:#5a1a14}
+
+.streak-bar{display:flex;align-items:center;gap:8px;padding:8px 11px;background:var(--line-2);border-radius:var(--r-sm);margin-bottom:9px;font-size:11.5px;color:var(--ink-2)}
+.streak-bar .lbl{font-weight:500;font-size:10.5px}
+.streak-bar .pips{display:flex;gap:3px}
+.streak-bar .pip{width:14px;height:5px;border-radius:3px;background:var(--line)}
+.streak-bar .pip.on{background:var(--soft-green-2)}
+.streak-bar .msg{margin-left:auto;font-size:10.5px;color:var(--muted)}
+.streak-bar .msg.grad{color:var(--accent-red);font-weight:700}
+
+.section{margin-top:9px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px}
+.section h4{margin:0 0 5px;font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:700}
+
+.exline{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.exline:last-child{border-bottom:0}
+.exline .miniplay{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid var(--line);border-radius:50%;color:var(--ink-2);flex-shrink:0;margin-top:2px;background:#fff}
+.exline .miniplay svg{width:7px;height:7px}
+.exline .body{flex:1;min-width:0}
+.exline .en{font-size:13px;line-height:1.5;margin-bottom:2px}
+.exline .ja{font-size:11px;color:var(--muted);line-height:1.5}
+
+.kv{display:flex;gap:8px;font-size:11.5px;line-height:1.55;margin:4px 0;color:var(--ink-2)}
+.kv .k{font-size:9.5px;letter-spacing:.08em;color:var(--muted);min-width:50px;text-transform:uppercase;font-weight:700;padding-top:2px}
+.kv .v{flex:1}
+.kv .v em{font-style:normal;color:var(--ink);font-weight:600;background:var(--soft-blue);padding:1px 4px;border-radius:3px;font-size:11px}
+
+.note-box{font-size:11.5px;color:var(--ink-2);background:var(--soft-blue);padding:8px 10px;border-radius:6px;line-height:1.55}
+.note-box b{color:var(--accent-red);font-weight:700}
+
+.tapnext{text-align:center;font-size:9.5px;color:var(--muted);margin-top:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;animation:pulse 1.8s infinite ease-in-out}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ===== Grammar (Speed Drill) ===== */
+.drill-header{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+.drill-stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 4px;text-align:center}
+.drill-stat .v{font-size:16px;font-weight:700;line-height:1}
+.drill-stat .v.green{color:var(--soft-green-2)}
+.drill-stat .v.red{color:var(--accent-red)}
+.drill-stat .l{font-size:9px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+
+.drill-timer-wrap{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:12px;padding:0 4px}
+.drill-timer-wrap .qno{font-weight:600}
+.drill-timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;color:var(--ink)}
+.drill-timer.warn{color:var(--accent-red)}
+.drill-bar{height:4px;background:var(--line-2);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.drill-bar .fill{height:100%;background:var(--soft-green-2);transition:width .1s linear;border-radius:2px}
+.drill-bar .fill.warn{background:#f9a825}
+.drill-bar .fill.danger{background:var(--accent-red)}
+
+.drill-sentence{font-size:17px;line-height:1.7;margin-bottom:16px;font-weight:500;text-align:center;padding:0 6px}
+.drill-blank{display:inline-block;min-width:70px;border-bottom:2.5px solid var(--ink);text-align:center;padding:0 8px;color:var(--accent-red);font-weight:700}
+
+.drill-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.drill-opt{display:flex;align-items:center;gap:8px;padding:14px 12px;background:#fff;border:1.5px solid var(--line);border-radius:8px;font-size:14px;font-weight:500;text-align:center;justify-content:center;transition:transform .08s,background .15s}
+.drill-opt:active{transform:scale(.97)}
+.drill-opt .idx{font-weight:700;color:var(--muted);font-size:11px}
+.drill-opt.correct{background:var(--soft-green);border-color:var(--soft-green-2);color:#1f3d1d}
+.drill-opt.correct .idx{color:var(--soft-green-2)}
+.drill-opt.wrong{background:var(--accent-red-soft);border-color:var(--accent-red);color:#5a1a14}
+.drill-opt.wrong .idx{color:var(--accent-red)}
+.drill-opt:disabled{cursor:default}
+
+.drill-quick-explain{margin-top:12px;padding:10px 12px;background:var(--line-2);border-radius:8px;font-size:12px;line-height:1.6;display:none;text-align:center;color:var(--ink-2)}
+.drill-quick-explain.show{display:block;animation:fadeIn .2s ease}
+.drill-quick-explain b{color:var(--accent-red);font-weight:700}
+.drill-quick-explain .cat{display:inline-block;font-size:9.5px;background:var(--ink);color:#fff;padding:2px 8px;border-radius:99px;letter-spacing:.05em;margin-right:6px;font-weight:700;text-transform:uppercase;vertical-align:middle}
+
+.drill-next-hint{text-align:center;font-size:10px;color:var(--muted);margin-top:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;animation:pulse 1.4s infinite}
+
+/* Speed mode toggle */
+.drill-speed{display:flex;gap:4px;background:var(--line-2);padding:3px;border-radius:99px;margin-bottom:10px;font-size:11px}
+.drill-speed button{flex:1;padding:6px 8px;border-radius:99px;font-weight:600;color:var(--muted)}
+.drill-speed button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* ===== Listening ===== */
+.listen-control{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 14px;background:var(--soft-blue);border-radius:var(--r);margin-bottom:12px}
+.listen-control .play-big{width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}
+.listen-control .play-big svg{width:22px;height:22px}
+.listen-control .label{font-size:11.5px;color:var(--ink-2);text-align:center;line-height:1.5}
+.listen-control .label b{color:var(--accent-red);font-weight:700}
+.listen-replay{display:inline-block;font-size:10.5px;color:var(--ink-2);background:#fff;padding:5px 12px;border-radius:99px;border:1px solid var(--line);font-weight:600}
+.script{padding:10px 12px;background:var(--line-2);border-radius:var(--r-sm);font-size:12px;line-height:1.5;margin-top:7px;display:none}
+.script.show{display:block}
+
+/* Primer */
+.primer{position:fixed;inset:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);z-index:99;display:flex;align-items:center;justify-content:center;padding:18px}
+.primer .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.primer h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+.primer h2 .accent{color:var(--accent-red)}
+.primer .sub{font-size:10.5px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.primer p{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin:11px 0 6px}
+.primer .plan{text-align:left;background:var(--soft-blue);padding:10px 12px;border-radius:var(--r-sm);margin:11px 0;font-size:11.5px;line-height:1.65}
+.primer .plan b{color:var(--accent-red);font-weight:700}
+.primer .warn{font-size:10.5px;color:var(--muted);margin-top:11px;padding-top:9px;border-top:1px solid var(--line);line-height:1.5}
+.primer button{margin-top:13px;padding:12px 26px;background:var(--ink);color:#fff;border-radius:var(--r-sm);font-size:13.5px;font-weight:700;width:100%}
+
+.warn-banner{background:#fce4cc;border:1px solid #e8b366;border-radius:6px;padding:8px 11px;font-size:10.5px;color:#6e4516;margin-bottom:10px;line-height:1.5}
+.warn-banner b{color:var(--accent-red);font-weight:700}
+
+.download-card{background:linear-gradient(135deg,#1f8a6e 0%,#3ec9a7 100%);color:#fff;border-radius:var(--r);padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.download-card .icon{font-size:24px;flex-shrink:0}
+.download-card .info{flex:1;min-width:0}
+.download-card .title{font-size:13px;font-weight:700;letter-spacing:-.01em;margin-bottom:2px}
+.download-card .sub{font-size:11px;opacity:.85;line-height:1.5}
+.download-card .btn{background:#fff;color:#1f8a6e;padding:9px 14px;border-radius:var(--r-sm);font-size:12px;font-weight:700;flex-shrink:0;border:0;cursor:pointer;letter-spacing:.02em}
+.download-card .btn:active{transform:scale(.97)}
+
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="brand">
+    <div>
+      <h1>TOEIC <span class="accent">800</span> PRO</h1>
+      <span class="sub">特化型ドリル・本気で800点</span>
+    </div>
+    <span class="tag" id="brand-tag">DRILL</span>
+  </header>
+
+  <div class="main-tabs">
+    <button data-tab="vocab" class="on">
+      <span class="em">📚</span>
+      単語
+    </button>
+    <button data-tab="grammar">
+      <span class="em">⚡️</span>
+      高速文法
+    </button>
+    <button data-tab="listen">
+      <span class="em">🎧</span>
+      リスニング
+    </button>
+  </div>
+
+  <div class="warn-banner">
+    🎉 <b>完全版（バグ修正済み）</b>：単語300語（重複削除済）/文法120問/リスニング50問。リスニングは回答した瞬間に自動で次へ進みます。
+  </div>
+
+  <div class="download-card">
+    <div class="icon">💾</div>
+    <div class="info">
+      <div class="title">アプリをダウンロード</div>
+      <div class="sub">この index.html をPC/スマホに保存。GitHub Pages にアップ可能。</div>
+    </div>
+    <button class="btn" id="download-btn">⬇ 保存</button>
+  </div>
+
+  <!-- ===== VOCAB ===== -->
+  <section id="tab-vocab">
+    <div class="mode-banner vocab">
+      <div>
+        <div class="label">📚 VOCABULARY</div>
+        <h2>800点突破・上級語</h2>
+        <div class="sub">連続3回正解で卒業 / 間違えたら即再出題</div>
+      </div>
+      <div class="stats">
+        <span class="label">卒業</span>
+        <b id="v-grad">0</b>
+        <span>/ <span id="v-total">300</span></span>
+      </div>
+    </div>
+
+    <div class="settings">
+      <div class="left">
+        <label class="toggle"><input type="checkbox" id="voice" checked><span class="sw"></span><span>音声</span></label>
+        <select id="rate">
+          <option value="0.8">ゆっくり</option>
+          <option value="0.9" selected>標準</option>
+          <option value="1.1">速め</option>
+        </select>
+      </div>
+      <button class="reset" id="reset-v">リセット</button>
+    </div>
+    <div class="voice-info" id="voice-info">音声を読み込み中…</div>
+
+    <div class="card" id="vocab-card">
+      <div class="vocab-meta">
+        <span id="v-qno">— / —</span>
+        <span class="streak">
+          <span class="label">streak</span>
+          <span class="pip" id="vp-0"></span>
+          <span class="pip" id="vp-1"></span>
+          <span class="pip" id="vp-2"></span>
+        </span>
+        <span class="timer" id="v-timer">0s</span>
+      </div>
+      <div class="wordwrap">
+        <div class="word-line">
+          <button class="bookmark hidden" id="bookmark">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z"/></svg>
+          </button>
+          <div class="word" id="word">loading…</div>
+        </div>
+        <div class="wordrow">
+          <span class="pos" id="pos"></span>
+          <button class="speak" id="replay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="prompt">日本語の意味を選んでください</div>
+      <div class="choices" id="choices"></div>
+      <div class="result" id="result">
+        <div class="verdict" id="verdict"><span id="verdict-text"></span><span class="meaning" id="verdict-meaning"></span></div>
+        <div class="streak-bar"><span class="lbl">習熟度</span><span class="pips"><span class="pip" id="sp-0"></span><span class="pip" id="sp-1"></span><span class="pip" id="sp-2"></span></span><span class="msg" id="streak-msg"></span></div>
+        <div class="section"><h4>例文</h4><div id="ex-list"></div></div>
+        <div class="section"><h4>類義・用法</h4>
+          <div class="kv"><span class="k">類義</span><span class="v" id="r-syn"></span></div>
+          <div class="kv"><span class="k">用法</span><span class="v" id="r-col"></span></div>
+        </div>
+        <div class="section"><h4>⚠ ノート</h4><div class="note-box" id="r-note"></div></div>
+        <div class="tapnext">タップで次へ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GRAMMAR HIGH-SPEED DRILL ===== -->
+  <section id="tab-grammar" class="hidden">
+    <div class="mode-banner grammar">
+      <div>
+        <div class="label">⚡️ SPEED DRILL</div>
+        <h2>Part5/6 高速ドリル</h2>
+        <div class="sub">10秒以内で解く瞬発トレーニング</div>
+      </div>
+      <div class="stats">
+        <span class="label">正答率</span>
+        <b id="g-acc-banner">—</b>
+      </div>
+    </div>
+
+    <div class="drill-speed" id="drill-speed">
+      <button data-mode="quick" class="on">⚡ 10秒</button>
+      <button data-mode="normal">⏱ 20秒</button>
+      <button data-mode="study">🐢 制限なし</button>
+    </div>
+
+    <div class="drill-header">
+      <div class="drill-stat"><div class="v" id="g-total">0</div><div class="l">解いた</div></div>
+      <div class="drill-stat"><div class="v green" id="g-correct">0</div><div class="l">正解</div></div>
+      <div class="drill-stat"><div class="v red" id="g-wrong">0</div><div class="l">不正解</div></div>
+      <div class="drill-stat"><div class="v" id="g-avg">—</div><div class="l">平均秒</div></div>
+    </div>
+
+    <div class="drill-timer-wrap">
+      <span class="qno" id="g-qno">Q 1 / 120</span>
+      <span class="drill-timer" id="g-timer">10.0</span>
+    </div>
+    <div class="drill-bar"><div class="fill" id="g-bar" style="width:100%"></div></div>
+
+    <div class="card">
+      <div class="drill-sentence" id="g-sentence">loading…</div>
+      <div class="drill-options" id="g-opts"></div>
+      <div class="drill-quick-explain" id="g-explain"></div>
+      <div class="drill-next-hint hidden" id="g-next-hint">次へ自動進行中…</div>
+    </div>
+
+    <div style="text-align:center;margin-top:10px">
+      <button id="g-prev" style="font-size:11px;color:var(--muted);padding:6px 12px;background:#fff;border:1px solid var(--line);border-radius:99px;font-weight:500">← 前の問題</button>
+      <button id="g-restart" style="font-size:11px;color:var(--accent-red);padding:6px 12px;background:#fff;border:1px solid var(--accent-red-soft);border-radius:99px;font-weight:500;margin-left:6px">最初から</button>
+    </div>
+  </section>
+
+  <!-- ===== LISTEN ===== -->
+  <section id="tab-listen" class="hidden">
+    <div class="mode-banner listen">
+      <div>
+        <div class="label">🎧 LISTENING</div>
+        <h2>Part 2・短い応答</h2>
+        <div class="sub">疑問詞の聞き取り + 応答パターン</div>
+      </div>
+      <div class="stats">
+        <span class="label">正答率</span>
+        <b id="l-acc-banner">—</b>
+      </div>
+    </div>
+
+    <div class="drill-header">
+      <div class="drill-stat"><div class="v" id="l-total">0</div><div class="l">解いた</div></div>
+      <div class="drill-stat"><div class="v green" id="l-correct">0</div><div class="l">正解</div></div>
+      <div class="drill-stat"><div class="v red" id="l-wrong">0</div><div class="l">不正解</div></div>
+      <div class="drill-stat"><div class="v" id="l-qno-stat">1/50</div><div class="l">進捗</div></div>
+    </div>
+
+    <div class="card">
+      <div class="listen-control">
+        <button class="play-big" id="l-play"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+        <div class="label">タップして<b>質問+選択肢を再生</b></div>
+        <button class="listen-replay" id="l-replay">🔄 もう一度</button>
+      </div>
+      <div class="prompt">最も適切な応答を選んでください</div>
+      <div class="choices" id="l-choices"></div>
+      <div class="result" id="l-result">
+        <div class="verdict" id="l-verdict"><span id="l-verdict-text"></span></div>
+        <div style="text-align:center;margin:6px 0"><button id="l-script-btn" style="font-size:10.5px;color:var(--muted);text-decoration:underline;background:none;border:0">📜 スクリプト</button></div>
+        <div class="script" id="l-script"></div>
+        <div class="section"><h4>解説</h4><div class="note-box" id="l-explain"></div></div>
+        <div class="tapnext">タップで次へ</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="primer" id="primer">
+  <div class="box">
+    <span class="sub">TOEIC 800 PRO</span>
+    <h2>本気で <span class="accent">800</span></h2>
+    <p>3モード完全分離・特化型ドリル。<br>800点突破のための凝縮トレーニング。</p>
+    <div class="plan">
+      <b>3つのモード：</b><br>
+      📚 単語：上級語・濃厚解説<br>
+      ⚡️ 高速文法：10秒以内ドリル<br>
+      🎧 リスニング：Part2 形式<br>
+      <br>
+      <b>連続3回正解で語が卒業</b>。短い時間でも毎日続けることが鍵。
+    </div>
+    <p class="warn">⚠ iPhoneの方は <b>サイレントスイッチを解除</b> して音量を上げてください。</p>
+    <button id="startBtn">開始</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   TOEIC 800 PRO・特化型ドリル
+   第1弾：単語60 + 文法40(高速ドリル) + リスニング20
+   ===================================================================== */
+
+/* ========== 単語データ：800点突破の上級語 60語 ========== */
+const VOCAB = [
+ {w:"streamline",p:"v.",j:"効率化する、合理化する",d:["拡張する","複雑にする","延長する"],ex:[{e:"We streamlined the approval process.",t:"承認プロセスを効率化した。"},{e:"The software helps streamline operations.",t:"そのソフトは運営を合理化する。"},{e:"Streamlining the workflow saved hours.",t:"業務の合理化で数時間を節約した。"}],syn:"simplify, optimize",col:"streamline <em>operations / process</em>",n:"<b>line（線）を流れるようにする</b>イメージ。Part5・Part7で頻出。"},
+ {w:"consolidate",p:"v.",j:"統合する、強化する",d:["分割する","拡散する","破棄する"],ex:[{e:"We consolidated three departments.",t:"3部門を統合した。"},{e:"The company consolidated its position.",t:"会社は地位を強化した。"},{e:"All data was consolidated into one report.",t:"全データを1つの報告書に統合した。"}],syn:"unify, merge, strengthen",col:"consolidate <em>operations / debt</em>",n:"<b>固める・1つにまとめる</b>。M&A、組織再編の文脈で頻出。"},
+ {w:"undertake",p:"v.",j:"引き受ける、着手する",d:["放棄する","拒否する","遅延する"],ex:[{e:"She undertook the difficult task.",t:"彼女は困難な仕事を引き受けた。"},{e:"We will undertake a thorough review.",t:"徹底的な見直しに着手する。"},{e:"The firm undertook a major renovation.",t:"会社は大規模改装に着手した。"}],syn:"take on, embark on",col:"undertake <em>a project / task</em>",n:"<b>under(下に)+take(取る)</b>＝責任を引き受ける。formal な語。"},
+ {w:"accommodate",p:"v.",j:"収容する、便宜を図る",d:["拒否する","削減する","破棄する"],ex:[{e:"The hall accommodates 500 people.",t:"そのホールは500人収容できる。"},{e:"We can accommodate your request.",t:"あなたの要望に応じられる。"},{e:"The hotel accommodates business travelers.",t:"そのホテルはビジネス客に対応する。"}],syn:"hold, fit, oblige",col:"accommodate <em>guests / a request</em>",n:"<b>収容</b>と<b>便宜</b>の2義。accommodation (宿泊) も派生。スペル難。"},
+ {w:"compensate",p:"v.",j:"補償する、埋め合わせる",d:["請求する","削減する","徴収する"],ex:[{e:"We will compensate you for the damage.",t:"損害を補償します。"},{e:"His talent compensates for his lack of experience.",t:"才能が経験不足を補う。"},{e:"Employees are compensated based on performance.",t:"社員は業績に応じて報酬を受ける。"}],syn:"reimburse, make up for",col:"compensate <em>for</em> ~",n:"<b>compensation = 報酬・補償</b>。salary より広い意味。"},
+ {w:"facilitate",p:"v.",j:"促進する、容易にする",d:["妨害する","禁止する","破棄する"],ex:[{e:"This tool facilitates teamwork.",t:"このツールは協働を促進する。"},{e:"She facilitated the negotiation.",t:"彼女は交渉を取り持った。"},{e:"Good infrastructure facilitates trade.",t:"良いインフラは貿易を促進する。"}],syn:"ease, enable",col:"facilitate <em>communication / a process</em>",n:"<b>facility (施設) と同語源</b>。動きを滑らかにするイメージ。"},
+ {w:"expedite",p:"v.",j:"迅速に処理する",d:["遅らせる","保留する","破棄する"],ex:[{e:"Please expedite the shipping process.",t:"発送を迅速にお願いします。"},{e:"We can expedite your order for a fee.",t:"手数料で注文を急ぎ処理できる。"},{e:"The CEO expedited the decision.",t:"CEOは判断を急がせた。"}],syn:"speed up, accelerate",col:"expedite <em>delivery / a process</em>",n:"<b>「迅速化」のformal語</b>。発音 /ékspədàɪt/。Part7のメール頻出。"},
+ {w:"endorse",p:"v.",j:"推薦する、支持する",d:["否定する","批判する","拒否する"],ex:[{e:"The product was endorsed by experts.",t:"その商品は専門家に推薦された。"},{e:"The committee endorsed the new policy.",t:"委員会は新方針を支持した。"},{e:"She refused to endorse the candidate.",t:"彼女は候補者の支持を拒否した。"}],syn:"approve, support, back",col:"endorse <em>a product / candidate</em>",n:"<b>endorsement = 推薦広告</b>。元は小切手の裏書きの意味。"},
+ {w:"underscore",p:"v.",j:"強調する、下線を引く",d:["軽視する","否定する","削除する"],ex:[{e:"The report underscores the need for change.",t:"報告書は変革の必要性を強調する。"},{e:"Her speech underscored teamwork.",t:"彼女の演説はチームワークを強調した。"},{e:"This event underscores the importance of safety.",t:"この出来事は安全の重要性を強調する。"}],syn:"emphasize, highlight, stress",col:"underscore <em>the importance / need</em>",n:"<b>under(下) + score(線)</b>＝下線。比喩的に「強調する」。"},
+ {w:"reinforce",p:"v.",j:"強化する、補強する",d:["弱める","解体する","減らす"],ex:[{e:"The training reinforces basic skills.",t:"研修は基本スキルを強化する。"},{e:"We need to reinforce the team.",t:"チームを強化する必要がある。"},{e:"His success reinforced our confidence.",t:"彼の成功で自信が強化された。"}],syn:"strengthen, bolster",col:"reinforce <em>a team / a message</em>",n:"<b>re(再) + force(力)</b>＝再び力を入れる。"},
+ {w:"viable",p:"adj.",j:"実行可能な、存続可能な",d:["不可能な","危険な","予測不能な"],ex:[{e:"Is this plan financially viable?",t:"この計画は財政的に実行可能か。"},{e:"We need a viable alternative.",t:"実行可能な代替案が必要。"},{e:"A viable business model is essential.",t:"存続可能なビジネスモデルが不可欠。"}],syn:"feasible, workable, practical",col:"<em>financially / commercially</em> viable",n:"<b>ビジネス用語の「成り立つ」</b>。viability (実現可能性) も頻出。"},
+ {w:"unprecedented",p:"adj.",j:"前例のない",d:["典型的な","一般的な","予測通りの"],ex:[{e:"The growth was unprecedented.",t:"その成長は前例のないものだった。"},{e:"We face unprecedented challenges.",t:"前例のない課題に直面している。"},{e:"Sales reached an unprecedented level.",t:"売上は前例ない水準に達した。"}],syn:"unparalleled, exceptional",col:"<em>unprecedented</em> growth / level",n:"<b>un + precedent (先例) + ed</b>。発音 /ʌnprésədèntɪd/ 長い語。"},
+ {w:"diligent",p:"adj.",j:"勤勉な、入念な",d:["怠惰な","雑な","非効率な"],ex:[{e:"She is a diligent worker.",t:"彼女は勤勉な労働者。"},{e:"Diligent research led to success.",t:"入念な調査が成功につながった。"},{e:"His diligent efforts paid off.",t:"勤勉な努力が報われた。"}],syn:"hardworking, conscientious",col:"<em>diligent</em> worker / research",n:"<b>diligently (勤勉に) で副詞形も頻出</b>。"},
+ {w:"meticulous",p:"adj.",j:"几帳面な、入念な",d:["大雑把な","怠惰な","急ぎの"],ex:[{e:"He is meticulous about details.",t:"彼は細部に几帳面。"},{e:"Meticulous planning is required.",t:"入念な計画が必要。"},{e:"She kept meticulous records.",t:"彼女は几帳面な記録を保管した。"}],syn:"thorough, careful, scrupulous",col:"<em>meticulous</em> attention / planning",n:"<b>細部までこだわる</b>意味。発音 /mətíkjələs/。"},
+ {w:"prudent",p:"adj.",j:"慎重な、賢明な",d:["軽率な","急ぐ","無謀な"],ex:[{e:"It would be prudent to wait.",t:"待つのが賢明だろう。"},{e:"Prudent investors avoid risk.",t:"慎重な投資家はリスクを避ける。"},{e:"She made a prudent decision.",t:"賢明な判断をした。"}],syn:"cautious, wise, sensible",col:"<em>prudent</em> decision / investor",n:"<b>慎重さと賢さの両方</b>。financial prudence で頻出。"},
+ {w:"lucrative",p:"adj.",j:"儲かる、利益の出る",d:["損する","無料の","非効率な"],ex:[{e:"This is a lucrative business.",t:"これは儲かるビジネス。"},{e:"He landed a lucrative contract.",t:"彼は儲かる契約を獲得した。"},{e:"The deal proved highly lucrative.",t:"その取引は非常に利益が出た。"}],syn:"profitable, rewarding",col:"<em>lucrative</em> contract / deal",n:"<b>「金になる」意味の formal 語</b>。profitable とほぼ同義。"},
+ {w:"feasible",p:"adj.",j:"実行可能な",d:["不可能な","架空の","曖昧な"],ex:[{e:"The plan is technically feasible.",t:"この計画は技術的に実行可能。"},{e:"We need to study if it's feasible.",t:"実行可能か検討が必要。"},{e:"A feasibility study is underway.",t:"実現可能性調査が進行中。"}],syn:"viable, workable, practical",col:"<em>feasible</em> plan / solution",n:"<b>feasibility study (実現可能性調査)</b> で頻出。"},
+ {w:"imperative",p:"adj.",j:"必須の、緊急の",d:["任意の","延期可能な","不要な"],ex:[{e:"It is imperative that we act now.",t:"今行動することが必須。"},{e:"Safety is imperative.",t:"安全は必須。"},{e:"Cost reduction is imperative.",t:"コスト削減は緊急課題。"}],syn:"essential, crucial, vital",col:"It is <em>imperative</em> that ~",n:"<b>It is imperative that S V (原形)</b> の仮定法現在。"},
+ {w:"obsolete",p:"adj.",j:"時代遅れの、廃れた",d:["最新の","流行の","必須の"],ex:[{e:"This technology is now obsolete.",t:"この技術はもう時代遅れ。"},{e:"The system became obsolete quickly.",t:"システムはすぐに廃れた。"},{e:"Obsolete equipment was replaced.",t:"廃れた機器は交換された。"}],syn:"outdated, antiquated",col:"<em>obsolete</em> technology / equipment",n:"<b>反対語は cutting-edge / state-of-the-art</b>。"},
+ {w:"versatile",p:"adj.",j:"多才な、多用途の",d:["単機能の","劣った","限定的な"],ex:[{e:"She is a versatile employee.",t:"彼女は多才な社員。"},{e:"This tool is highly versatile.",t:"この道具は多用途。"},{e:"Versatile skills are valuable.",t:"汎用スキルは価値がある。"}],syn:"adaptable, multi-purpose",col:"<em>versatile</em> employee / tool",n:"<b>「多目的に使える」が核</b>。人にも物にも使う。"},
+ {w:"discrepancy",p:"n.",j:"食い違い、不一致",d:["一致","契約","証明"],ex:[{e:"There is a discrepancy in the figures.",t:"数字に食い違いがある。"},{e:"We noticed a discrepancy in the report.",t:"報告書に不一致を発見した。"},{e:"The discrepancy was resolved quickly.",t:"その不一致は速やかに解決された。"}],syn:"inconsistency, difference",col:"<em>discrepancy in</em> ~ / between A and B",n:"<b>会計・在庫管理</b>で頻出。Part7の問い合わせメールで定番。"},
+ {w:"prerequisite",p:"n.",j:"前提条件、必要条件",d:["結果","代替品","選択肢"],ex:[{e:"A degree is a prerequisite for the job.",t:"学位はこの仕事の必要条件。"},{e:"Experience is a prerequisite.",t:"経験が必須。"},{e:"The prerequisites must be met.",t:"必要条件を満たす必要がある。"}],syn:"requirement, condition",col:"<em>prerequisite for</em> ~",n:"<b>pre(前) + requisite(必要)</b>。求人広告で頻出。"},
+ {w:"compliance",p:"n.",j:"遵守、コンプライアンス",d:["違反","拒否","批判"],ex:[{e:"Compliance with regulations is mandatory.",t:"規制遵守は義務的。"},{e:"The company has a compliance officer.",t:"会社にはコンプライアンス担当者がいる。"},{e:"Strict compliance is required.",t:"厳格な遵守が必要。"}],syn:"adherence, conformity",col:"<em>compliance with</em> ~",n:"<b>近年のTOEIC超頻出</b>。comply (動詞:従う) も覚える。"},
+ {w:"liability",p:"n.",j:"負債、責任",d:["資産","利益","資本"],ex:[{e:"The company has reduced its liabilities.",t:"会社は負債を削減した。"},{e:"He accepted liability for the accident.",t:"彼は事故の責任を認めた。"},{e:"Limited liability protects owners.",t:"有限責任は所有者を守る。"}],syn:"debt, obligation",col:"<em>limited</em> liability",n:"<b>asset (資産) の対</b>。LLC (limited liability company) でも頻出。"},
+ {w:"asset",p:"n.",j:"資産、強み",d:["負債","費用","税金"],ex:[{e:"Her experience is a valuable asset.",t:"彼女の経験は貴重な財産。"},{e:"The company sold off several assets.",t:"会社は複数の資産を売却した。"},{e:"Real estate is often a safe asset.",t:"不動産はしばしば安全資産。"}],syn:"resource, advantage",col:"<em>valuable / corporate</em> asset",n:"<b>会計用語だが「強み」の意味でも頻出</b>。"},
+ {w:"agenda",p:"n.",j:"議題、予定表",d:["契約","議事録","報告書"],ex:[{e:"What's on the agenda for today?",t:"今日の議題は？"},{e:"The agenda was distributed in advance.",t:"議題は事前に配布された。"},{e:"Climate change is on the agenda.",t:"気候変動が議題に上っている。"}],syn:"schedule, program",col:"<em>on the</em> agenda",n:"<b>会議の議題</b>。hidden agenda (隠された意図) も頻出。"},
+ {w:"momentum",p:"n.",j:"勢い、はずみ",d:["停止","減速","結果"],ex:[{e:"The project is gaining momentum.",t:"プロジェクトは勢いを増している。"},{e:"We need to maintain momentum.",t:"勢いを維持する必要がある。"},{e:"The campaign lost momentum.",t:"キャンペーンは勢いを失った。"}],syn:"impetus, drive",col:"<em>gain / lose / maintain</em> momentum",n:"<b>物理学の運動量から</b>。比喩的に「勢い」を表す。"},
+ {w:"setback",p:"n.",j:"後退、挫折",d:["前進","成功","勝利"],ex:[{e:"The project suffered a setback.",t:"プロジェクトに挫折があった。"},{e:"This is a temporary setback.",t:"これは一時的後退。"},{e:"We overcame several setbacks.",t:"複数の挫折を乗り越えた。"}],syn:"reversal, obstacle",col:"<em>suffer / experience</em> a setback",n:"<b>set(置く) + back(後ろに)</b>＝後退。"},
+ {w:"breakthrough",p:"n.",j:"突破口、画期的進展",d:["挫折","失敗","停滞"],ex:[{e:"The team made a major breakthrough.",t:"チームは大きな突破口を開いた。"},{e:"This drug is a breakthrough in treatment.",t:"この薬は治療の画期的進展。"},{e:"After months, we had a breakthrough.",t:"数ヶ月後、突破口が見えた。"}],syn:"discovery, milestone",col:"<em>major / scientific</em> breakthrough",n:"<b>break(壊す) + through(突き抜けて)</b>。"},
+ {w:"benchmark",p:"n.",j:"基準、指標",d:["目標","結果","予測"],ex:[{e:"Our sales set the industry benchmark.",t:"当社売上は業界基準。"},{e:"This product is the benchmark.",t:"この製品は基準となる。"},{e:"We benchmark against competitors.",t:"競合と比較指標を設ける。"}],syn:"standard, reference point",col:"<em>industry</em> benchmark",n:"<b>動詞用法 (benchmark against ~) も頻出</b>。"},
+ {w:"meanwhile",p:"adv.",j:"その一方で、その間に",d:["したがって","なぜなら","以前に"],ex:[{e:"He waited. Meanwhile, she made calls.",t:"彼は待った。一方、彼女は電話した。"},{e:"Meanwhile, sales continued to rise.",t:"その間、売上は上昇し続けた。"},{e:"Meanwhile, the team prepared.",t:"その一方で、チームは準備した。"}],syn:"in the meantime, at the same time",col:"<em>Meanwhile,</em> + S V",n:"<b>同時並行・対比</b>を表す。Part6で頻出。"},
+ {w:"consequently",p:"adv.",j:"結果として",d:["しかし","なぜなら","以前に"],ex:[{e:"Sales fell. Consequently, profits dropped.",t:"売上が落ちた。結果、利益が下がった。"},{e:"Consequently, we revised the plan.",t:"結果、計画を見直した。"},{e:"He missed the train. Consequently, he was late.",t:"電車を逃した。結果、遅刻した。"}],syn:"as a result, therefore",col:"<em>Consequently,</em> + S V",n:"<b>因果関係を示す</b>。therefore とほぼ同義。"},
+ {w:"accordingly",p:"adv.",j:"それに応じて、したがって",d:["しかし","なぜなら","別途"],ex:[{e:"Please act accordingly.",t:"それに応じて行動を。"},{e:"Accordingly, we changed the schedule.",t:"したがって、予定を変更した。"},{e:"She was informed and acted accordingly.",t:"彼女は知らされ、それに応じて行動した。"}],syn:"thus, hence, consequently",col:"act/respond <em>accordingly</em>",n:"<b>「それに応じて」のformal語</b>。動詞の後ろに置く形が多い。"},
+ {w:"nevertheless",p:"adv.",j:"それにもかかわらず",d:["したがって","そのため","加えて"],ex:[{e:"It was risky. Nevertheless, we proceeded.",t:"危険だった。それでも進めた。"},{e:"Nevertheless, the project succeeded.",t:"それでも、プロジェクトは成功した。"},{e:"She was tired. Nevertheless, she continued.",t:"疲れていたが、続けた。"}],syn:"however, nonetheless, still",col:"<em>Nevertheless,</em> + S V",n:"<b>強い逆接</b>。however より formal。"},
+ {w:"furthermore",p:"adv.",j:"さらに、その上",d:["しかし","したがって","以前に"],ex:[{e:"The price is low. Furthermore, the quality is high.",t:"価格は安い。さらに品質も良い。"},{e:"Furthermore, we offer a guarantee.",t:"さらに、保証も提供する。"},{e:"She's qualified. Furthermore, she has experience.",t:"彼女は適格。さらに経験もある。"}],syn:"moreover, in addition",col:"<em>Furthermore,</em> + S V",n:"<b>論理的追加</b>。文章語で formal。"},
+ {w:"ambiguous",p:"adj.",j:"曖昧な、両義的な",d:["明確な","具体的な","公式の"],ex:[{e:"The contract has ambiguous wording.",t:"契約に曖昧な表現がある。"},{e:"Her response was ambiguous.",t:"彼女の返答は曖昧だった。"},{e:"Avoid ambiguous instructions.",t:"曖昧な指示は避けて。"}],syn:"unclear, vague, equivocal",col:"<em>ambiguous</em> wording / response",n:"<b>ambi(両方) + guous</b>＝両方に取れる。"},
+ {w:"redundant",p:"adj.",j:"余分な、冗長な",d:["必要な","希少な","重要な"],ex:[{e:"This information is redundant.",t:"この情報は余分。"},{e:"Several positions became redundant.",t:"複数の職位が冗員となった。"},{e:"Avoid redundant phrases in writing.",t:"文章では冗長な表現を避けて。"}],syn:"unnecessary, superfluous",col:"<em>redundant</em> information / position",n:"<b>英国では「人員削減で職を失う」意味も</b>。redundancy = 解雇。"},
+ {w:"tentative",p:"adj.",j:"仮の、暫定的な",d:["確定的な","永久の","公式の"],ex:[{e:"This is a tentative schedule.",t:"これは仮スケジュール。"},{e:"We reached a tentative agreement.",t:"暫定合意に達した。"},{e:"The date is tentative.",t:"日付は仮のもの。"}],syn:"provisional, preliminary",col:"<em>tentative</em> schedule / agreement",n:"<b>確定前の状態</b>。final と対。"},
+ {w:"pertinent",p:"adj.",j:"関連のある、適切な",d:["無関係な","古い","不適切な"],ex:[{e:"Please provide pertinent information.",t:"関連情報を提供してください。"},{e:"That comment is not pertinent.",t:"その発言は的外れ。"},{e:"Pertinent details were included.",t:"関連詳細が含まれた。"}],syn:"relevant, applicable",col:"<em>pertinent</em> information / details",n:"<b>relevant とほぼ同義だが formal</b>。"},
+ {w:"inevitable",p:"adj.",j:"避けられない、必然の",d:["避けられる","選択的な","稀な"],ex:[{e:"Change is inevitable.",t:"変化は避けられない。"},{e:"An economic downturn seems inevitable.",t:"景気後退は避けられないようだ。"},{e:"Mistakes are inevitable in any process.",t:"どんな過程でもミスは避けられない。"}],syn:"unavoidable, certain",col:"<em>inevitable</em> outcome / change",n:"<b>in + evitable (避けられる)</b>＝避けられない。"},
+ {w:"reluctant",p:"adj.",j:"気が進まない、消極的な",d:["積極的な","熱心な","急いだ"],ex:[{e:"He was reluctant to accept.",t:"彼は受け入れに消極的だった。"},{e:"She seemed reluctant to speak.",t:"彼女は話したがらなかった。"},{e:"They were reluctant to invest.",t:"投資に消極的だった。"}],syn:"unwilling, hesitant",col:"<em>reluctant to</em> do ~",n:"<b>後ろは to不定詞</b>。reluctance (名詞) も派生。"},
+ {w:"eager",p:"adj.",j:"熱心な、〜したがって",d:["消極的な","退屈な","失望した"],ex:[{e:"She is eager to learn.",t:"彼女は学ぶことに熱心。"},{e:"We are eager to hear your ideas.",t:"あなたの考えをぜひ聞きたい。"},{e:"Eager students filled the classroom.",t:"熱心な学生で教室は満員。"}],syn:"keen, enthusiastic",col:"<em>eager to</em> do ~",n:"<b>reluctant の対</b>。be eager to do (~したい) が頻出。"},
+ {w:"acquire",p:"v.",j:"取得する、買収する",d:["売却する","返却する","破棄する"],ex:[{e:"She acquired new skills.",t:"彼女は新スキルを習得した。"},{e:"The company acquired a rival.",t:"会社は競合を買収した。"},{e:"He acquired the rights to the book.",t:"彼は本の権利を取得した。"}],syn:"obtain, get, gain",col:"acquire <em>skills / a company</em>",n:"<b>acquisition (買収・取得) も超頻出</b>。M&A 文脈で多用。"},
+ {w:"diminish",p:"v.",j:"減少する、減らす",d:["増加する","拡大する","強化する"],ex:[{e:"Sales diminished last quarter.",t:"前四半期売上は減少。"},{e:"The challenge has not diminished.",t:"課題は減っていない。"},{e:"Don't diminish her achievements.",t:"彼女の功績を軽視するな。"}],syn:"decrease, reduce, lessen",col:"diminish <em>in size / value</em>",n:"<b>自動詞・他動詞の両方</b>。decrease と類義だが formal。"},
+ {w:"yield",p:"v./n.",j:"生み出す、譲る／産出量",d:["奪う","返す","遅らせる"],ex:[{e:"The investment yielded high returns.",t:"投資は高い利益を生んだ。"},{e:"She refused to yield to pressure.",t:"圧力に屈するのを拒んだ。"},{e:"The crop yield was disappointing.",t:"作物の収量は残念だった。"}],syn:"produce, generate, give in",col:"yield <em>profits / results</em>",n:"<b>生む・譲るの2義</b>。Yield (道路標識「徐行」) も覚える。"},
+ {w:"assess",p:"v.",j:"評価する、査定する",d:["無視する","承認する","破棄する"],ex:[{e:"We need to assess the risks.",t:"リスクを評価する必要がある。"},{e:"The damage was assessed at $10,000.",t:"損害は1万ドルと査定された。"},{e:"Please assess the situation.",t:"状況を評価してください。"}],syn:"evaluate, gauge, judge",col:"assess <em>risk / damage</em>",n:"<b>assessment (評価) も頻出</b>。evaluate より「測定する」ニュアンス強い。"},
+ {w:"refrain",p:"v.",j:"控える、慎む",d:["促進する","継続する","強制する"],ex:[{e:"Please refrain from smoking.",t:"喫煙をお控えください。"},{e:"He refrained from commenting.",t:"彼は発言を控えた。"},{e:"Refrain from using your phone.",t:"電話の使用をお控えください。"}],syn:"abstain, hold back",col:"refrain <em>from</em> doing",n:"<b>refrain from doing</b>＝控える。公共アナウンスPart4頻出。"},
+ {w:"contemplate",p:"v.",j:"熟考する、検討する",d:["即決する","拒否する","無視する"],ex:[{e:"She is contemplating a career change.",t:"彼女は転職を検討中。"},{e:"We need to contemplate the consequences.",t:"結果を熟考する必要がある。"},{e:"He contemplated the offer carefully.",t:"申し出を慎重に検討した。"}],syn:"consider, ponder, think over",col:"contemplate <em>doing / a change</em>",n:"<b>consider より深く考え込むニュアンス</b>。"},
+ {w:"emerge",p:"v.",j:"現れる、明らかになる",d:["消える","隠れる","破壊される"],ex:[{e:"New trends emerged this year.",t:"今年新たな傾向が現れた。"},{e:"She emerged as a leader.",t:"彼女はリーダーとして頭角を現した。"},{e:"Problems began to emerge.",t:"問題が表面化し始めた。"}],syn:"appear, arise, surface",col:"emerge <em>as / from</em> ~",n:"<b>emerging market (新興市場), emergence (出現) も派生</b>。"},
+ {w:"attribute",p:"v./n.",j:"〜のせいにする／特性",d:["否定する","隠す","削除する"],ex:[{e:"He attributes his success to hard work.",t:"成功は努力のおかげと考える。"},{e:"The painting is attributed to Picasso.",t:"その絵はピカソ作とされる。"},{e:"Patience is a valuable attribute.",t:"忍耐は貴重な特性。"}],syn:"ascribe, credit / quality, trait",col:"attribute <em>A to B</em>",n:"<b>動詞 (attribute A to B) と名詞「特性」</b>の両義。"},
+ {w:"alleviate",p:"v.",j:"和らげる、緩和する",d:["悪化させる","強化する","増やす"],ex:[{e:"This medicine alleviates pain.",t:"この薬は痛みを和らげる。"},{e:"We need to alleviate stress.",t:"ストレスを軽減する必要がある。"},{e:"The new policy alleviates the burden.",t:"新方針が負担を緩和する。"}],syn:"ease, relieve, mitigate",col:"alleviate <em>pain / stress</em>",n:"<b>relieve の formal 版</b>。"},
+ {w:"sustain",p:"v.",j:"維持する、持続させる",d:["放棄する","破壊する","遅らせる"],ex:[{e:"We must sustain our growth.",t:"成長を維持しなければ。"},{e:"The economy sustained heavy losses.",t:"経済は大きな損失を被った。"},{e:"Can we sustain this pace?",t:"このペースを維持できるか。"}],syn:"maintain, support",col:"sustain <em>growth / damage / losses</em>",n:"<b>sustainable (持続可能な) も頻出</b>。"},
+ {w:"comply",p:"v.",j:"従う、応じる",d:["違反する","拒否する","否定する"],ex:[{e:"All companies must comply with regulations.",t:"全社が規制に従う必要がある。"},{e:"He refused to comply.",t:"彼は従うのを拒んだ。"},{e:"The product complies with safety standards.",t:"その製品は安全基準に適合する。"}],syn:"obey, conform, follow",col:"comply <em>with</em> ~",n:"<b>compliance (遵守) と共に超頻出</b>。前置詞 with を取る。"},
+ {w:"convene",p:"v.",j:"招集する、開催する",d:["延期する","中止する","解散する"],ex:[{e:"The committee will convene tomorrow.",t:"委員会が明日招集される。"},{e:"She convened a meeting.",t:"彼女は会議を招集した。"},{e:"The annual conference convened in Paris.",t:"年次会議がパリで開催された。"}],syn:"assemble, gather, call together",col:"convene <em>a meeting</em>",n:"<b>会議招集の formal 語</b>。convention (大会) と同語源。"},
+ {w:"adhere",p:"v.",j:"くっつく、固守する",d:["剥がれる","違反する","拒否する"],ex:[{e:"Please adhere to the guidelines.",t:"ガイドラインを遵守して。"},{e:"The sticker adhered firmly.",t:"シールはしっかりくっついた。"},{e:"We adhere to strict standards.",t:"厳格な基準を遵守する。"}],syn:"stick to, follow, abide by",col:"adhere <em>to</em> ~",n:"<b>adhere to ~ (遵守する) で頻出</b>。adhesive (粘着剤) も派生。"},
+ {w:"deteriorate",p:"v.",j:"悪化する",d:["改善する","維持する","強化する"],ex:[{e:"His health deteriorated rapidly.",t:"彼の健康は急激に悪化した。"},{e:"The situation has deteriorated.",t:"状況は悪化した。"},{e:"Quality must not deteriorate.",t:"品質を低下させてはならない。"}],syn:"worsen, decline",col:"deteriorate <em>rapidly / gradually</em>",n:"<b>improve の対</b>。発音 /dɪtíəriərèɪt/ 長い語。"},
+ {w:"hinder",p:"v.",j:"妨げる、邪魔する",d:["促進する","加速する","支援する"],ex:[{e:"Bad weather hindered our progress.",t:"悪天候が進行を妨げた。"},{e:"Don't let fear hinder you.",t:"恐れに妨げられるな。"},{e:"Lack of funding hinders research.",t:"資金不足が研究を妨げる。"}],syn:"impede, obstruct, hamper",col:"hinder <em>progress / growth</em>",n:"<b>facilitate (促進) の対</b>。"},
+ {w:"resume",p:"v./n.",j:"再開する／履歴書",d:["中止する","破棄する","保留する"],ex:[{e:"Work will resume on Monday.",t:"作業は月曜に再開。"},{e:"Please resume your duties.",t:"職務を再開してください。"},{e:"Submit your resume by Friday.",t:"履歴書を金曜までに提出。"}],syn:"restart, continue / CV",col:"resume <em>work / negotiations</em>",n:"<b>動詞「再開」と名詞「履歴書」で発音違い</b>。動詞 /rɪzúːm/、名詞 /rézəmèɪ/。"},
+ {w:"abandon",p:"v.",j:"放棄する、見捨てる",d:["維持する","強化する","継続する"],ex:[{e:"They abandoned the project.",t:"彼らは計画を放棄した。"},{e:"She refused to abandon her principles.",t:"彼女は信念を捨てなかった。"},{e:"The building was abandoned.",t:"その建物は廃墟だった。"}],syn:"give up, desert, forsake",col:"abandon <em>a plan / a project</em>",n:"<b>abandoned (廃れた) で形容詞用法も頻出</b>。"},
+ {w:"undermine",p:"v.",j:"弱体化させる、損なう",d:["強化する","維持する","支援する"],ex:[{e:"This decision undermines team morale.",t:"この決定がチーム士気を弱める。"},{e:"Don't undermine her authority.",t:"彼女の権威を損なうな。"},{e:"The scandal undermined public trust.",t:"スキャンダルが公の信頼を損なった。"}],syn:"weaken, erode",col:"undermine <em>authority / confidence</em>",n:"<b>under(下) + mine(掘る)</b>＝下から崩す。"},
+ {w:"counter",p:"v.",j:"反論する、対抗する",d:["同意する","支援する","延長する"],ex:[{e:"He countered with a different argument.",t:"彼は別の論で反論した。"},{e:"We need to counter the competition.",t:"競合に対抗する必要がある。"},{e:"She countered every objection.",t:"あらゆる反論に応じた。"}],syn:"oppose, refute, respond",col:"counter <em>an argument / a claim</em>",n:"<b>counterpart (対応物) も派生</b>。"},
+ {w:"delegate",p:"v.",j:"委任する、権限を委ねる",d:["独占する","拒否する","解雇する"],ex:[{e:"Good managers delegate effectively.",t:"良い管理職は効果的に委任する。"},{e:"She delegated the report to her assistant.",t:"報告書を助手に任せた。"},{e:"Authority can be delegated, not responsibility.",t:"権限は委任できるが、責任はできない。"}],syn:"assign, entrust",col:"delegate <em>tasks / authority</em>",n:"<b>動詞 /déləgèɪt/、名詞「代表者」/déləgət/</b> で発音違い。"},
+ {w:"appraise",p:"v.",j:"評価する、査定する",d:["無視する","拒否する","破棄する"],ex:[{e:"The expert appraised the painting.",t:"専門家が絵を鑑定した。"},{e:"Performance is appraised annually.",t:"業績は年次評価される。"},{e:"He appraised the situation carefully.",t:"彼は状況を慎重に評価した。"}],syn:"evaluate, assess",col:"appraise <em>performance / value</em>",n:"<b>apprise (知らせる) と混同注意</b>。スペル1文字違い。"},
+ {w:"discern",p:"v.",j:"見分ける、識別する",d:["混同する","無視する","隠す"],ex:[{e:"It's hard to discern the difference.",t:"違いを見分けるのは難しい。"},{e:"She discerned a pattern in the data.",t:"データに規則性を見出した。"},{e:"Can you discern his motives?",t:"彼の動機を見抜けるか。"}],syn:"distinguish, perceive",col:"discern <em>a pattern / difference</em>",n:"<b>discerning (見識ある) で形容詞用法も</b>。"},
+ {w:"deploy",p:"v.",j:"配備する、展開する",d:["撤退する","解雇する","破棄する"],ex:[{e:"We deployed the new software last week.",t:"先週、新ソフトを展開した。"},{e:"Troops were deployed to the area.",t:"その地域に部隊が配備された。"},{e:"How will you deploy these resources?",t:"これらの資源をどう配備する？"}],syn:"position, distribute, roll out",col:"deploy <em>resources / troops</em>",n:"<b>IT分野で「(ソフトウェアを)導入する」</b>意味も頻出。"},
+ {w:"foster",p:"v.",j:"育てる、促進する",d:["阻害する","破壊する","無視する"],ex:[{e:"We foster a culture of innovation.",t:"革新の文化を育む。"},{e:"The program fosters creativity.",t:"そのプログラムは創造性を育てる。"},{e:"Good leaders foster trust.",t:"良いリーダーは信頼を育む。"}],syn:"nurture, encourage, promote",col:"foster <em>innovation / collaboration</em>",n:"<b>抽象的な「育む」</b>。foster parent (里親) の意味も。"},
+ {w:"mitigate",p:"v.",j:"和らげる、軽減する",d:["悪化させる","拡大する","強化する"],ex:[{e:"Steps were taken to mitigate the risk.",t:"リスク軽減の措置を取った。"},{e:"This will mitigate the impact.",t:"これが影響を和らげる。"},{e:"We need to mitigate climate change.",t:"気候変動を緩和する必要がある。"}],syn:"alleviate, lessen, reduce",col:"mitigate <em>risk / damage / impact</em>",n:"<b>リスク管理の文脈で超頻出</b>。"},
+ {w:"negotiate",p:"v.",j:"交渉する",d:["拒否する","放棄する","無視する"],ex:[{e:"We negotiated a better deal.",t:"より良い条件で交渉した。"},{e:"She is negotiating with the supplier.",t:"仕入先と交渉中。"},{e:"The contract is non-negotiable.",t:"その契約は交渉の余地なし。"}],syn:"bargain, discuss",col:"negotiate <em>a deal / contract</em>",n:"<b>negotiable (交渉可能な), negotiation (交渉)</b> も頻出。"},
+ {w:"clarify",p:"v.",j:"明確にする、解明する",d:["曖昧にする","隠す","否定する"],ex:[{e:"Could you clarify what you mean?",t:"あなたの意味を明確にしてもらえますか。"},{e:"The manual clarifies all procedures.",t:"マニュアルは全手順を明確化。"},{e:"Let me clarify a few points.",t:"いくつかの点を明確にしましょう。"}],syn:"explain, elucidate",col:"clarify <em>a point / position</em>",n:"<b>clarification (明確化) も頻出</b>。"},
+ {w:"specify",p:"v.",j:"明示する、特定する",d:["省略する","曖昧にする","否定する"],ex:[{e:"Please specify your preferences.",t:"希望をご指定ください。"},{e:"The contract specifies a 30-day notice.",t:"契約は30日通知期間を明示。"},{e:"Unless otherwise specified, all prices include tax.",t:"特に記載なき限り、税込価格。"}],syn:"state, stipulate, define",col:"specify <em>terms / requirements</em>",n:"<b>Unless otherwise specified は契約定型</b>。"},
+ {w:"reimburse",p:"v.",j:"払い戻す、返済する",d:["請求する","削減する","徴収する"],ex:[{e:"We will reimburse you for expenses.",t:"経費を払い戻します。"},{e:"All travel costs will be reimbursed.",t:"全出張費が払い戻される。"},{e:"Please submit receipts to be reimbursed.",t:"払い戻しには領収書提出を。"}],syn:"refund, pay back",col:"reimburse <em>expenses / costs</em>",n:"<b>reimbursement (払い戻し) で頻出</b>。経費精算の文脈。"},
+ {w:"intricate",p:"adj.",j:"複雑な、入り組んだ",d:["単純な","明白な","直接的な"],ex:[{e:"The design is intricate.",t:"そのデザインは複雑。"},{e:"Intricate negotiations took months.",t:"複雑な交渉に数ヶ月かかった。"},{e:"The watch has intricate mechanics.",t:"その時計は精巧な機構を持つ。"}],syn:"complex, complicated, elaborate",col:"<em>intricate</em> design / process",n:"<b>complex より「精巧で美しい」ニュアンス</b>。"},
+ {w:"profound",p:"adj.",j:"深い、深遠な",d:["浅い","表面的な","平凡な"],ex:[{e:"This had a profound impact.",t:"これは深い影響を与えた。"},{e:"A profound understanding is needed.",t:"深い理解が必要。"},{e:"Her insights are profound.",t:"彼女の洞察は深遠。"}],syn:"deep, intense, far-reaching",col:"<em>profound</em> impact / change",n:"<b>知的・感情的な「深さ」</b>。物理的な深さは deep。"},
+ {w:"considerable",p:"adj.",j:"相当な、かなりの",d:["わずかな","架空の","不要な"],ex:[{e:"It took considerable effort.",t:"かなりの労力を要した。"},{e:"She has considerable experience.",t:"相当な経験がある。"},{e:"The project requires considerable investment.",t:"相当な投資が必要。"}],syn:"substantial, significant",col:"<em>considerable</em> effort / amount",n:"<b>considerably (かなり) の副詞も頻出</b>。"},
+ {w:"robust",p:"adj.",j:"頑丈な、活発な",d:["脆い","弱い","不安定な"],ex:[{e:"The system is robust.",t:"そのシステムは頑丈。"},{e:"We need a robust solution.",t:"堅牢な解決策が必要。"},{e:"Robust growth is expected.",t:"力強い成長が期待される。"}],syn:"strong, sturdy, vigorous",col:"<em>robust</em> system / growth",n:"<b>technology・経済の文脈で「堅牢な」</b>。"},
+ {w:"steadfast",p:"adj.",j:"揺るぎない、不動の",d:["揺らぐ","曖昧な","臨時の"],ex:[{e:"She remained steadfast.",t:"彼女は揺るぎなかった。"},{e:"Steadfast support is appreciated.",t:"揺るぎない支持に感謝。"},{e:"His steadfast belief inspired others.",t:"彼の不動の信念は他を鼓舞した。"}],syn:"unwavering, resolute",col:"<em>steadfast</em> support / belief",n:"<b>steady + fast (固定)</b> で「揺るがない」。"},
+ {w:"compelling",p:"adj.",j:"説得力のある、興味を引く",d:["退屈な","曖昧な","弱い"],ex:[{e:"He made a compelling argument.",t:"説得力ある議論をした。"},{e:"The story is compelling.",t:"その物語は引き込まれる。"},{e:"Compelling evidence was presented.",t:"説得力ある証拠が提示された。"}],syn:"convincing, persuasive",col:"<em>compelling</em> argument / evidence",n:"<b>compel (強いる) の現在分詞</b>。Part5・7で頻出。"},
+ {w:"vulnerable",p:"adj.",j:"脆弱な、傷つきやすい",d:["強い","守られた","安全な"],ex:[{e:"The system is vulnerable to attacks.",t:"システムは攻撃に脆弱。"},{e:"Elderly people are vulnerable.",t:"高齢者は弱い立場にある。"},{e:"She felt vulnerable in the new role.",t:"新役割で心許なく感じた。"}],syn:"susceptible, exposed, weak",col:"vulnerable <em>to</em> ~",n:"<b>vulnerability (脆弱性) も頻出</b>。発音 /vʌ́lnərəbl/。"},
+ {w:"essential",p:"adj.",j:"不可欠な、本質的な",d:["不要な","補助的な","任意の"],ex:[{e:"Water is essential for life.",t:"水は生命に不可欠。"},{e:"This skill is essential for the job.",t:"このスキルは仕事に必須。"},{e:"Trust is essential in business.",t:"ビジネスで信頼は不可欠。"}],syn:"crucial, vital, necessary",col:"<em>essential</em> for ~",n:"<b>essence (本質) の派生</b>。"},
+ {w:"crucial",p:"adj.",j:"極めて重要な、決定的な",d:["些細な","任意の","表面的な"],ex:[{e:"This decision is crucial.",t:"この決定は極めて重要。"},{e:"Communication is crucial in teamwork.",t:"連携には連絡が極めて重要。"},{e:"It's crucial to act quickly.",t:"迅速な行動が決定的に重要。"}],syn:"critical, vital, pivotal",col:"<em>crucial</em> role / moment",n:"<b>important より強い「決定的」</b>のニュアンス。"},
+ {w:"abundant",p:"adj.",j:"豊富な、たっぷりの",d:["乏しい","少ない","希少な"],ex:[{e:"We have abundant resources.",t:"豊富な資源がある。"},{e:"Abundant evidence supports the theory.",t:"豊富な証拠が理論を支える。"},{e:"Food was abundant at the event.",t:"イベントで食事は豊富だった。"}],syn:"plentiful, ample, copious",col:"<em>abundant</em> resources / evidence",n:"<b>abundance (豊富) も頻出</b>。"},
+ {w:"surge",p:"n./v.",j:"急増、急上昇／殺到する",d:["減少","停滞","低下"],ex:[{e:"A surge in demand was reported.",t:"需要急増が報告された。"},{e:"Sales surged last quarter.",t:"前四半期、売上が急増。"},{e:"There was a surge of applications.",t:"応募が殺到した。"}],syn:"increase, jump, rise",col:"<em>a surge in</em> ~",n:"<b>動詞と名詞両方で頻出</b>。a surge in demand が定型。"},
+ {w:"downturn",p:"n.",j:"景気後退、下落",d:["上昇","好況","成長"],ex:[{e:"The economy is in a downturn.",t:"経済は後退期にある。"},{e:"Sales suffered during the downturn.",t:"後退期に売上が落ちた。"},{e:"Recovery from the downturn is slow.",t:"後退からの回復は遅い。"}],syn:"recession, slump, decline",col:"<em>economic</em> downturn",n:"<b>upturn (好転) の対</b>。"},
+ {w:"forecast",p:"n./v.",j:"予測／予測する",d:["過去","結果","現実"],ex:[{e:"The forecast shows rain tomorrow.",t:"予報は明日雨。"},{e:"We forecast a 10% growth.",t:"10%成長を予測する。"},{e:"Annual forecasts are due Friday.",t:"年次予測は金曜締切。"}],syn:"prediction, projection",col:"<em>sales / weather</em> forecast",n:"<b>fore(前) + cast(投げる)</b>＝先を投げかける。"},
+ {w:"projection",p:"n.",j:"予測、見通し",d:["過去","結果","現実"],ex:[{e:"Sales projections look promising.",t:"売上見通しは有望。"},{e:"The projection was overly optimistic.",t:"その予測は楽観的すぎた。"},{e:"Annual projections are revised quarterly.",t:"年次予測は四半期ごと修正。"}],syn:"forecast, estimate",col:"<em>sales / financial</em> projection",n:"<b>動詞 project (予測する)</b> も頻出。"},
+ {w:"endeavor",p:"n./v.",j:"努力、試み／努力する",d:["放棄","怠惰","失敗"],ex:[{e:"Best of luck in your endeavors.",t:"あなたの試みに幸あれ。"},{e:"We endeavor to provide quality.",t:"品質提供に努める。"},{e:"A worthy endeavor deserves support.",t:"立派な試みには支援を。"}],syn:"effort, attempt, try",col:"<em>endeavor to</em> do ~",n:"<b>try より formal</b>。Part7のメール頻出。"},
+ {w:"obstacle",p:"n.",j:"障害、妨げ",d:["助力","利点","促進"],ex:[{e:"We overcame many obstacles.",t:"多くの障害を乗り越えた。"},{e:"The biggest obstacle is funding.",t:"最大の障害は資金。"},{e:"Obstacles only make us stronger.",t:"障害は我々を強くするだけ。"}],syn:"barrier, hurdle, impediment",col:"<em>overcome</em> obstacles",n:"<b>overcome obstacles は定型表現</b>。"},
+ {w:"venture",p:"n./v.",j:"冒険的事業／思い切ってする",d:["保守","退却","休止"],ex:[{e:"This is a risky venture.",t:"これは危険な事業。"},{e:"He ventured into a new market.",t:"新市場に進出した。"},{e:"Joint venture talks began.",t:"合弁交渉が始まった。"}],syn:"undertaking, dare",col:"<em>joint / new</em> venture",n:"<b>joint venture (合弁) はビジネス頻出</b>。"},
+ {w:"merger",p:"n.",j:"合併、統合",d:["分割","解散","対立"],ex:[{e:"The merger was approved.",t:"合併は承認された。"},{e:"A merger creates synergy.",t:"合併で相乗効果が生まれる。"},{e:"Mergers and acquisitions are common.",t:"M&Aは一般的。"}],syn:"consolidation, fusion",col:"<em>merger and acquisition (M&A)</em>",n:"<b>merge (合併する) の名詞形</b>。"},
+ {w:"acquisition",p:"n.",j:"買収、取得",d:["売却","売買","返却"],ex:[{e:"The acquisition closed yesterday.",t:"買収は昨日完了した。"},{e:"This acquisition expands our market.",t:"この買収は市場を拡大する。"},{e:"Acquisition costs were high.",t:"買収コストは高かった。"}],syn:"purchase, takeover",col:"<em>acquisition</em> of ~",n:"<b>acquire (取得) の名詞形</b>。M&A の A。"},
+ {w:"stakeholder",p:"n.",j:"利害関係者",d:["顧客","従業員","株主のみ"],ex:[{e:"We consult with all stakeholders.",t:"全利害関係者と協議する。"},{e:"Stakeholders include investors and customers.",t:"利害関係者は投資家・顧客を含む。"},{e:"Stakeholder meetings are quarterly.",t:"利害関係者会議は四半期ごと。"}],syn:"interested party",col:"<em>key</em> stakeholders",n:"<b>shareholder (株主) より広い概念</b>。"},
+ {w:"subsequently",p:"adv.",j:"その後、続いて",d:["以前に","同時に","直前に"],ex:[{e:"He left, and subsequently called us.",t:"彼は去り、その後電話してきた。"},{e:"Subsequently, the policy was revised.",t:"その後、方針は改訂された。"},{e:"She subsequently became CEO.",t:"その後、彼女はCEOになった。"}],syn:"afterwards, later",col:"<em>Subsequently,</em> + S V",n:"<b>subsequent (その後の) の副詞形</b>。"},
+ {w:"primarily",p:"adv.",j:"主として、主に",d:["副次的に","稀に","完全に"],ex:[{e:"We primarily serve businesses.",t:"主に企業向けです。"},{e:"The cost is primarily for labor.",t:"費用は主に人件費。"},{e:"Primarily, we focus on quality.",t:"主に品質に注力する。"}],syn:"mainly, chiefly, mostly",col:"<em>primarily</em> for / used for",n:"<b>primary (主要な) の副詞</b>。"},
+ {w:"exclusively",p:"adv.",j:"独占的に、〜のみ",d:["共同で","部分的に","公開して"],ex:[{e:"This sale is exclusively for members.",t:"このセールは会員限定。"},{e:"She works exclusively with one client.",t:"彼女は一顧客専属。"},{e:"The video is available exclusively online.",t:"動画はオンラインのみ。"}],syn:"solely, only",col:"<em>exclusively for / available</em>",n:"<b>exclusive (独占的) の副詞</b>。"},
+ {w:"approximately",p:"adv.",j:"およそ、約",d:["正確に","完全に","明確に"],ex:[{e:"The trip takes approximately 2 hours.",t:"旅は約2時間。"},{e:"Approximately 100 people attended.",t:"約100人が参加。"},{e:"Costs are approximately $5,000.",t:"費用は約5,000ドル。"}],syn:"roughly, about, around",col:"<em>approximately</em> + 数字",n:"<b>approx. と略される</b>。約 = about より formal。"},
+ {w:"explicitly",p:"adv.",j:"明示的に、はっきりと",d:["暗黙に","曖昧に","非公式に"],ex:[{e:"The rules state this explicitly.",t:"規則がこれを明示。"},{e:"She explicitly agreed.",t:"彼女は明確に同意した。"},{e:"This is explicitly prohibited.",t:"これは明確に禁止。"}],syn:"clearly, plainly",col:"<em>explicitly</em> stated / prohibited",n:"<b>implicitly (暗に) の対</b>。"},
+ {w:"oversee",p:"v.",j:"監督する、統括する",d:["見落とす","欠勤する","引退する"],ex:[{e:"She oversees the marketing team.",t:"マーケチームを統括。"},{e:"He was hired to oversee renovations.",t:"改修監督のため採用。"},{e:"The director oversees all operations.",t:"部長が全業務を監督。"}],syn:"supervise, manage, monitor",col:"oversee <em>operations / a project</em>",n:"<b>overlook (見落とす) と発音類似だが意味は逆</b>。"},
+ {w:"implement",p:"v.",j:"実施する、導入する",d:["延期する","破棄する","削減する"],ex:[{e:"We will implement the new system.",t:"新システムを実施する。"},{e:"The policy was implemented gradually.",t:"方針は段階的に導入された。"},{e:"It took months to fully implement.",t:"完全実施に数ヶ月かかった。"}],syn:"execute, carry out",col:"implement <em>a plan / system</em>",n:"<b>implementation (実施) も頻出</b>。"},
+ {w:"enhance",p:"v.",j:"強化する、高める",d:["弱める","削減する","破壊する"],ex:[{e:"This will enhance productivity.",t:"これが生産性を高める。"},{e:"Enhance your skills with training.",t:"研修でスキルを高めて。"},{e:"The feature enhances usability.",t:"その機能は使いやすさを向上させる。"}],syn:"improve, boost, augment",col:"enhance <em>quality / experience</em>",n:"<b>improve より formal</b>。「すでに良いものをさらに」。"},
+ {w:"prioritize",p:"v.",j:"優先する",d:["軽視する","延期する","二重化する"],ex:[{e:"We prioritize customer satisfaction.",t:"顧客満足を優先する。"},{e:"Prioritize your tasks for the week.",t:"今週のタスクの優先順位を。"},{e:"Safety is always prioritized.",t:"安全が常に優先される。"}],syn:"rank, put first",col:"prioritize <em>safety / tasks</em>",n:"<b>top priority とセットで覚える</b>。"},
+ {w:"allocate",p:"v.",j:"割り当てる、配分する",d:["削減する","破棄する","拒否する"],ex:[{e:"We allocated funds to the project.",t:"プロジェクトに資金を割り当てた。"},{e:"Resources are allocated by priority.",t:"資源は優先度で配分。"},{e:"Allocate one hour for each task.",t:"各タスクに1時間ずつ。"}],syn:"assign, distribute",col:"allocate <em>funds / resources</em>",n:"<b>allocation (割当) も頻出</b>。"},
+ {w:"verify",p:"v.",j:"検証する、確認する",d:["否定する","隠す","破棄する"],ex:[{e:"Please verify your email address.",t:"メールアドレスを確認。"},{e:"The data has been verified.",t:"データは検証済み。"},{e:"We need to verify the source.",t:"情報源を検証する必要がある。"}],syn:"confirm, validate, authenticate",col:"verify <em>identity / data</em>",n:"<b>confirm より厳密な検証</b>。"},
+ {w:"emphasize",p:"v.",j:"強調する",d:["軽視する","否定する","削除する"],ex:[{e:"He emphasized the deadline.",t:"彼は締切を強調した。"},{e:"Let me emphasize this point.",t:"この点を強調させて。"},{e:"The report emphasizes safety.",t:"報告書は安全を強調する。"}],syn:"stress, highlight, underscore",col:"emphasize <em>the importance</em>",n:"<b>emphasis (強調) も頻出</b>。"},
+ {w:"propose",p:"v.",j:"提案する",d:["拒否する","否定する","破棄する"],ex:[{e:"I propose a new approach.",t:"新アプローチを提案する。"},{e:"The merger was proposed last week.",t:"先週、合併が提案された。"},{e:"He proposed to her.",t:"彼は彼女にプロポーズした。"}],syn:"suggest, put forward",col:"propose <em>a plan / merger</em>",n:"<b>proposal (提案) も頻出</b>。"},
+ {w:"resolve",p:"v.",j:"解決する、決意する",d:["放棄する","継続する","延期する"],ex:[{e:"We resolved the issue.",t:"問題を解決した。"},{e:"She resolved to quit smoking.",t:"禁煙を決意した。"},{e:"Conflicts must be resolved quickly.",t:"対立は迅速に解決すべき。"}],syn:"settle, solve, decide",col:"resolve <em>an issue / conflict</em>",n:"<b>resolution (解決、決意) も頻出</b>。"},
+ {w:"anticipate",p:"v.",j:"予想する、見越す",d:["驚く","無視する","否定する"],ex:[{e:"We anticipate strong growth.",t:"強い成長を予想する。"},{e:"Anticipate problems before they arise.",t:"問題発生前に予想して。"},{e:"Sales were higher than anticipated.",t:"売上は予想を上回った。"}],syn:"expect, foresee, predict",col:"anticipate <em>growth / problems</em>",n:"<b>expect より「先回りして対応する」ニュアンス</b>。"},
+ {w:"persist",p:"v.",j:"続ける、固執する",d:["諦める","変える","破棄する"],ex:[{e:"He persisted despite challenges.",t:"困難にも続けた。"},{e:"If problems persist, contact us.",t:"問題が続く場合、連絡を。"},{e:"She persists in her efforts.",t:"彼女は努力を続ける。"}],syn:"continue, persevere",col:"persist <em>in / with</em> ~",n:"<b>persistent (粘り強い), persistence (粘り強さ) も頻出</b>。"},
+ {w:"thrive",p:"v.",j:"繁栄する、成功する",d:["衰退する","停滞する","失敗する"],ex:[{e:"The business is thriving.",t:"ビジネスは繁栄中。"},{e:"Some plants thrive in shade.",t:"日陰で繁茂する植物もある。"},{e:"She thrives under pressure.",t:"彼女はプレッシャー下で活躍する。"}],syn:"flourish, prosper",col:"<em>thrive in / under</em> ~",n:"<b>thriving (繁栄している) で形容詞用法も</b>。"},
+ {w:"morale",p:"n.",j:"士気、やる気",d:["道徳","原則","規律"],ex:[{e:"Team morale is high.",t:"チームの士気は高い。"},{e:"Low morale affects productivity.",t:"低い士気は生産性に影響。"},{e:"The news boosted morale.",t:"そのニュースが士気を高めた。"}],syn:"spirit, motivation, enthusiasm",col:"<em>boost / raise</em> morale",n:"<b>moral (道徳) と混同注意</b>。発音 /məræl/。"},
+ {w:"reputation",p:"n.",j:"評判、信用",d:["秘密","違反","契約"],ex:[{e:"The company has a good reputation.",t:"会社は良い評判。"},{e:"Her reputation precedes her.",t:"評判が先行している。"},{e:"Reputation is hard to rebuild.",t:"評判の再構築は難しい。"}],syn:"image, standing, status",col:"<em>good / strong</em> reputation",n:"<b>reputable (評判の良い) も派生</b>。"},
+ {w:"venue",p:"n.",j:"会場、開催地",d:["車両","売上","在庫"],ex:[{e:"The venue was changed.",t:"会場が変更された。"},{e:"This venue holds 200 people.",t:"会場は200人収容。"},{e:"We're looking for a venue.",t:"会場を探している。"}],syn:"location, site, place",col:"<em>change of</em> venue",n:"<b>location より固い</b>。発音 /vénju/。"},
+ {w:"itinerary",p:"n.",j:"旅程、日程表",d:["切符","座席表","荷物"],ex:[{e:"Here's your travel itinerary.",t:"出張の旅程です。"},{e:"The itinerary includes 3 site visits.",t:"日程に3件の視察を含む。"},{e:"Please review the detailed itinerary.",t:"詳細な日程をご確認を。"}],syn:"travel plan, schedule",col:"<em>detailed</em> itinerary",n:"<b>発音 /aɪtínərèri/</b>。出張・旅行で必出。"},
+ {w:"correspondence",p:"n.",j:"通信、文通、連絡",d:["対話","会議","契約"],ex:[{e:"Please file all correspondence.",t:"全連絡をファイルしてください。"},{e:"Their correspondence lasted years.",t:"彼らの通信は数年続いた。"},{e:"Business correspondence is formal.",t:"ビジネス文書は formal。"}],syn:"communication, letters",col:"<em>business</em> correspondence",n:"<b>correspond (一致する、連絡する) の名詞形</b>。"},
+ {w:"premises",p:"n.",j:"建物、敷地",d:["前提","結論","予測"],ex:[{e:"No smoking on the premises.",t:"敷地内禁煙。"},{e:"The premises were inspected.",t:"建物は点検された。"},{e:"Guests must leave the premises by 10.",t:"客は10時までに退出。"}],syn:"property, building",col:"<em>on the</em> premises",n:"<b>常に複数形で「敷地」</b>。premise (前提) と区別。"},
+ {w:"vicinity",p:"n.",j:"近所、付近",d:["遠隔","内部","外部"],ex:[{e:"Restaurants in the vicinity are great.",t:"近くのレストランは素晴らしい。"},{e:"In the vicinity of the airport.",t:"空港の近隣に。"},{e:"The accident was in this vicinity.",t:"事故はこの付近で起きた。"}],syn:"neighborhood, proximity",col:"<em>in the vicinity of</em> ~",n:"<b>in the vicinity of (〜の近くに) で頻出</b>。"},
+ {w:"affect",p:"v.",j:"〜に影響する",d:["効果","結果","影響(名詞)"],ex:[{e:"The weather affects our mood.",t:"天気は気分に影響する。"},{e:"How does this affect the budget?",t:"これは予算にどう影響？"},{e:"The new law affects all businesses.",t:"新法は全企業に影響。"}],syn:"influence, impact",col:"affect <em>the result</em>",n:"<b>affect (動詞) と effect (名詞) を混同しがち</b>。Part5罠頻出。"},
+ {w:"effect",p:"n.",j:"効果、結果",d:["影響する(動詞)","効率","原因"],ex:[{e:"The medicine had a strong effect.",t:"その薬は強い効果。"},{e:"Side effects include nausea.",t:"副作用には吐き気を含む。"},{e:"Take effect immediately.",t:"即座に発効する。"}],syn:"result, outcome",col:"<em>have an effect on</em>",n:"<b>effect は名詞</b>。take effect (発効) の動詞用法もあり。"},
+ {w:"adapt",p:"v.",j:"適応する",d:["採用する","上達する","加える"],ex:[{e:"She adapted to the new job quickly.",t:"新仕事にすぐ適応。"},{e:"The book was adapted for film.",t:"映画用に脚色された。"},{e:"You must adapt to change.",t:"変化に適応せねば。"}],syn:"adjust, accommodate",col:"adapt <em>to</em>",n:"<b>adopt (採用) と1文字違い</b>。前置詞 to を伴う。"},
+ {w:"complement",p:"v.",j:"補完する、引き立てる",d:["褒める","完了する","補足する"],ex:[{e:"The wine complements the meal.",t:"ワインは食事を引き立てる。"},{e:"These colors complement each other.",t:"これらの色は互いを引き立てる。"},{e:"The feature complements the system.",t:"その機能はシステムを補完する。"}],syn:"enhance, go with",col:"complement <em>each other</em>",n:"<b>compliment (褒め言葉) と1文字違い</b>。eが補完、iが賞賛。"},
+ {w:"speculate",p:"v.",j:"推測する、投機する",d:["確信する","証明する","拒否する"],ex:[{e:"Analysts speculate about market trends.",t:"アナリストは市場動向を推測する。"},{e:"It's risky to speculate in stocks.",t:"株で投機するのは危険。"},{e:"Don't speculate without evidence.",t:"証拠なしに推測するな。"}],syn:"guess, conjecture",col:"speculate <em>about / on</em> ~",n:"<b>speculation (推測・投機) も頻出</b>。"},
+ {w:"scrutinize",p:"v.",j:"精査する、詳しく調べる",d:["流し読む","無視する","承認する"],ex:[{e:"The auditor scrutinized the records.",t:"監査人は記録を精査した。"},{e:"Every detail was scrutinized.",t:"細部まで精査された。"},{e:"We must scrutinize the contract.",t:"契約書を精査せねば。"}],syn:"examine, inspect, analyze",col:"scrutinize <em>records / details</em>",n:"<b>examine より「徹底的に」</b>。発音 /skrúːtənàɪz/。"},
+ {w:"deliberate",p:"v./adj.",j:"熟考する／意図的な",d:["即断する","偶発的な","拒否する"],ex:[{e:"The jury deliberated for hours.",t:"陪審は数時間熟議した。"},{e:"It was a deliberate decision.",t:"それは意図的な判断だった。"},{e:"We must deliberate carefully.",t:"慎重に熟考すべきだ。"}],syn:"consider, ponder / intentional",col:"<em>deliberate</em> decision / action",n:"<b>動詞 /dɪlíbərèɪt/、形容詞 /dɪlíbərət/</b> で発音違い。"},
+ {w:"compile",p:"v.",j:"編集する、まとめる",d:["分解する","削除する","破棄する"],ex:[{e:"She compiled the report.",t:"彼女は報告書をまとめた。"},{e:"We compile data weekly.",t:"データは週次でまとめる。"},{e:"A list was compiled from interviews.",t:"インタビューから一覧を作成した。"}],syn:"assemble, gather, collect",col:"compile <em>data / a list</em>",n:"<b>compilation (編集物・コンピレーション)</b> も派生。"},
+ {w:"disclose",p:"v.",j:"開示する、暴露する",d:["隠す","保管する","否定する"],ex:[{e:"He refused to disclose the source.",t:"情報源開示を拒んだ。"},{e:"Financial details were disclosed.",t:"財務詳細が開示された。"},{e:"Please disclose any conflicts of interest.",t:"利害衝突を開示してください。"}],syn:"reveal, divulge, share",col:"disclose <em>information / details</em>",n:"<b>disclosure (開示)、non-disclosure (NDA)</b> で頻出。"},
+ {w:"distribute",p:"v.",j:"配布する、流通させる",d:["回収する","保管する","破棄する"],ex:[{e:"Please distribute the handouts.",t:"資料を配布してください。"},{e:"We distribute products in 30 countries.",t:"30か国で製品を流通させる。"},{e:"Wealth should be fairly distributed.",t:"富は公平に分配されるべき。"}],syn:"hand out, deliver, dispense",col:"distribute <em>products / handouts</em>",n:"<b>distribution (流通)、distributor (販売代理店)</b> も頻出。"},
+ {w:"convert",p:"v.",j:"変換する、改宗する",d:["維持する","破棄する","固定する"],ex:[{e:"Convert the file to PDF.",t:"ファイルをPDFに変換して。"},{e:"The warehouse was converted to offices.",t:"倉庫はオフィスに改装された。"},{e:"She converted to a new religion.",t:"彼女は改宗した。"}],syn:"transform, change, switch",col:"convert <em>A into / to B</em>",n:"<b>conversion (変換) も頻出</b>。conversion rate (転換率)。"},
+ {w:"transmit",p:"v.",j:"伝達する、送信する",d:["受信する","遮断する","破棄する"],ex:[{e:"The signal is transmitted via satellite.",t:"信号は衛星で送信される。"},{e:"Diseases can be transmitted easily.",t:"病気は容易に伝染しうる。"},{e:"Transmit the document securely.",t:"文書を安全に送信して。"}],syn:"send, transfer, broadcast",col:"transmit <em>a signal / data</em>",n:"<b>transmission (送信、変速機)</b> も派生。"},
+ {w:"forge",p:"v.",j:"築く、偽造する",d:["破壊する","正当化する","破棄する"],ex:[{e:"They forged a strong partnership.",t:"強い提携関係を築いた。"},{e:"He forged the signature.",t:"彼は署名を偽造した。"},{e:"Forge ahead with the plan.",t:"計画を強力に推し進めて。"}],syn:"create, build / counterfeit",col:"forge <em>a partnership / ahead</em>",n:"<b>「築く」と「偽造」の正反対の意味</b>。文脈で判別。"},
+ {w:"diverse",p:"adj.",j:"多様な、種々の",d:["統一の","単一の","均一の"],ex:[{e:"Our team is diverse.",t:"我々のチームは多様。"},{e:"A diverse portfolio reduces risk.",t:"多様な投資先はリスクを減らす。"},{e:"We celebrate diverse cultures.",t:"多様な文化を称える。"}],syn:"varied, varying, different",col:"<em>diverse</em> team / portfolio",n:"<b>diversity (多様性) は超頻出</b>。"},
+ {w:"prevalent",p:"adj.",j:"普及している、流行している",d:["希少な","個別の","限定的な"],ex:[{e:"This view is prevalent.",t:"この見方は広まっている。"},{e:"Remote work is now prevalent.",t:"リモート勤務は今や普及。"},{e:"Flu is prevalent in winter.",t:"冬にはインフルが流行する。"}],syn:"widespread, common, prevailing",col:"<em>prevalent</em> view / practice",n:"<b>prevail (広まる) の派生</b>。"},
+ {w:"ample",p:"adj.",j:"十分な、豊富な",d:["不足の","狭い","限られた"],ex:[{e:"We have ample time.",t:"十分な時間がある。"},{e:"There is ample evidence.",t:"豊富な証拠がある。"},{e:"Ample parking is available.",t:"十分な駐車スペースあり。"}],syn:"plenty of, sufficient, abundant",col:"<em>ample</em> time / space / evidence",n:"<b>enough より formal で「余裕ある」</b>ニュアンス。"},
+ {w:"scarce",p:"adj.",j:"乏しい、希少な",d:["豊富な","十分な","共通の"],ex:[{e:"Water is scarce here.",t:"ここでは水が乏しい。"},{e:"Skilled workers are scarce.",t:"熟練労働者は希少。"},{e:"Resources became scarce.",t:"資源が乏しくなった。"}],syn:"rare, limited, in short supply",col:"<em>scarce</em> resources",n:"<b>scarcely (ほとんど〜ない) も覚える</b>。"},
+ {w:"flexible",p:"adj.",j:"柔軟な、融通の利く",d:["硬い","固定の","厳格な"],ex:[{e:"We offer flexible hours.",t:"柔軟な勤務時間を提供。"},{e:"Her schedule is flexible.",t:"彼女の予定は融通が利く。"},{e:"Plastic is flexible.",t:"プラスチックは曲げられる。"}],syn:"adaptable, adjustable",col:"<em>flexible</em> hours / schedule",n:"<b>flexibility (柔軟性) も頻出</b>。"},
+ {w:"rigorous",p:"adj.",j:"厳格な、徹底的な",d:["緩い","表面的な","柔軟な"],ex:[{e:"Rigorous testing was conducted.",t:"徹底的な試験が行われた。"},{e:"She maintains rigorous standards.",t:"彼女は厳格な基準を保つ。"},{e:"Training is rigorous.",t:"研修は厳しい。"}],syn:"strict, thorough, exacting",col:"<em>rigorous</em> testing / standards",n:"<b>厳密さ・徹底さを両方含む</b>。"},
+ {w:"concise",p:"adj.",j:"簡潔な、簡明な",d:["冗長な","曖昧な","複雑な"],ex:[{e:"Keep your message concise.",t:"メッセージは簡潔に。"},{e:"He gave a concise summary.",t:"簡潔な要約をした。"},{e:"A concise reply is appreciated.",t:"簡潔な返答に感謝。"}],syn:"brief, succinct, terse",col:"<em>concise</em> summary / message",n:"<b>verbose (冗長な) の対</b>。"},
+ {w:"coherent",p:"adj.",j:"首尾一貫した、論理的な",d:["矛盾した","曖昧な","散漫な"],ex:[{e:"She made a coherent argument.",t:"首尾一貫した議論をした。"},{e:"His plan is not coherent.",t:"彼の計画には一貫性がない。"},{e:"Coherent communication is vital.",t:"一貫した連絡が重要。"}],syn:"logical, consistent, clear",col:"<em>coherent</em> argument / plan",n:"<b>coherence (一貫性) も頻出</b>。"},
+ {w:"transparent",p:"adj.",j:"透明な、率直な",d:["不透明な","秘密の","複雑な"],ex:[{e:"We aim to be transparent.",t:"透明性を目指す。"},{e:"Transparent pricing builds trust.",t:"透明な価格設定は信頼を築く。"},{e:"The glass is fully transparent.",t:"そのガラスは完全に透明。"}],syn:"clear, open, honest",col:"<em>transparent</em> pricing / process",n:"<b>transparency (透明性) は超頻出</b>。"},
+ {w:"innovative",p:"adj.",j:"革新的な",d:["保守的な","古い","退屈な"],ex:[{e:"They develop innovative products.",t:"革新的な製品を開発する。"},{e:"Her approach is innovative.",t:"彼女の手法は革新的。"},{e:"Innovative thinking is needed.",t:"革新的思考が必要。"}],syn:"creative, groundbreaking",col:"<em>innovative</em> product / approach",n:"<b>innovation (革新) も頻出</b>。"},
+ {w:"infrastructure",p:"n.",j:"インフラ、基盤",d:["上層部","支店","支社"],ex:[{e:"Good infrastructure attracts business.",t:"良いインフラはビジネスを引きつける。"},{e:"Investing in infrastructure pays off.",t:"インフラ投資は報われる。"},{e:"IT infrastructure is essential.",t:"ITインフラは不可欠。"}],syn:"foundation, framework, base",col:"<em>IT / public</em> infrastructure",n:"<b>発音 /ínfrəstrʌ̀ktʃər/</b>。"},
+ {w:"deadline",p:"n.",j:"締切",d:["開始日","予定","目標"],ex:[{e:"The deadline is Friday.",t:"締切は金曜。"},{e:"We met the deadline.",t:"締切に間に合わせた。"},{e:"Strict deadlines are enforced.",t:"厳格な締切が課される。"}],syn:"due date, cutoff",col:"<em>meet / extend</em> a deadline",n:"<b>meet a deadline (締切を守る) は定型</b>。"},
+ {w:"workforce",p:"n.",j:"労働力、従業員",d:["顧客","株主","設備"],ex:[{e:"We expanded the workforce.",t:"労働力を拡大した。"},{e:"The workforce is highly skilled.",t:"従業員は熟練している。"},{e:"Workforce diversity is celebrated.",t:"労働力の多様性を称える。"}],syn:"labor force, staff, personnel",col:"<em>skilled / diverse</em> workforce",n:"<b>会社の総人員を指す集合名詞</b>。"},
+ {w:"productivity",p:"n.",j:"生産性",d:["品質","数量","価格"],ex:[{e:"Productivity increased by 20%.",t:"生産性が20%向上。"},{e:"This tool improves productivity.",t:"このツールは生産性を高める。"},{e:"Low productivity is a concern.",t:"低い生産性は懸念事項。"}],syn:"efficiency, output",col:"<em>improve / boost</em> productivity",n:"<b>productive (生産的な) と語幹同じ</b>。"},
+ {w:"efficiency",p:"n.",j:"効率",d:["速度","品質","数量"],ex:[{e:"Efficiency is key to success.",t:"効率は成功の鍵。"},{e:"We improved operational efficiency.",t:"運営効率を改善した。"},{e:"Energy efficiency reduces costs.",t:"省エネは費用を削減。"}],syn:"productivity, effectiveness",col:"<em>operational / energy</em> efficiency",n:"<b>efficient (効率的) と語幹同じ</b>。"},
+ {w:"innovation",p:"n.",j:"革新、技術革新",d:["保守","伝統","停滞"],ex:[{e:"Innovation drives growth.",t:"革新が成長を促す。"},{e:"The company is known for innovation.",t:"その会社は革新で知られる。"},{e:"Innovation requires investment.",t:"革新には投資が要る。"}],syn:"new idea, advancement",col:"<em>technological</em> innovation",n:"<b>innovate (革新する) も覚える</b>。"},
+ {w:"compensation",p:"n.",j:"報酬、補償",d:["支出","税金","控除"],ex:[{e:"Compensation includes salary and benefits.",t:"報酬は給与と福利を含む。"},{e:"He received compensation for damages.",t:"彼は損害補償を受けた。"},{e:"Fair compensation motivates workers.",t:"公正な報酬は労働者を動機づける。"}],syn:"payment, salary, remuneration",col:"<em>compensation package</em>",n:"<b>salary より広い概念。福利厚生含む</b>。"},
+ {w:"reimbursement",p:"n.",j:"払い戻し、返済",d:["請求","税金","違約金"],ex:[{e:"Travel reimbursement is available.",t:"出張費の払い戻しがある。"},{e:"Submit receipts for reimbursement.",t:"払い戻しには領収書を。"},{e:"Reimbursement takes 5 days.",t:"払い戻しは5日かかる。"}],syn:"refund, repayment",col:"<em>travel / expense</em> reimbursement",n:"<b>reimburse (払い戻す) の名詞形</b>。経費精算で必出。"},
+ {w:"transaction",p:"n.",j:"取引、決済",d:["契約","発注","顧客"],ex:[{e:"The transaction was completed.",t:"取引は完了した。"},{e:"All transactions are encrypted.",t:"全取引は暗号化される。"},{e:"Monthly transactions are reviewed.",t:"月次取引が点検される。"}],syn:"deal, exchange, deal",col:"<em>financial / online</em> transaction",n:"<b>transact (取引する) は formal</b>。"},
+ {w:"protocol",p:"n.",j:"手順、規約",d:["違反","契約","計画"],ex:[{e:"Follow the safety protocol.",t:"安全手順に従って。"},{e:"New protocols were introduced.",t:"新しい手順が導入された。"},{e:"This is standard protocol.",t:"これは標準手順。"}],syn:"procedure, guidelines, rules",col:"<em>safety / standard</em> protocol",n:"<b>IT用語の「プロトコル」と同じ語</b>。"},
+ {w:"hence",p:"adv.",j:"したがって、そのため",d:["しかし","以前に","なぜなら"],ex:[{e:"He works hard, hence his success.",t:"彼は努力家、ゆえに成功した。"},{e:"Hence, we revised the plan.",t:"したがって計画を見直した。"},{e:"Sales rose, hence the bonus.",t:"売上が伸び、ゆえにボーナス。"}],syn:"therefore, thus, consequently",col:"<em>Hence,</em> + S V / 名詞",n:"<b>therefore より formal で簡潔</b>。"},
+ {w:"likewise",p:"adv.",j:"同様に、また",d:["異なって","別に","対照的に"],ex:[{e:"He works hard. Likewise, she does too.",t:"彼は努力家。同様に彼女もそう。"},{e:"Likewise, we should consider safety.",t:"同様に安全も考えるべき。"},{e:"\"Nice to meet you.\" \"Likewise.\"",t:"「よろしく」「こちらこそ」。"}],syn:"similarly, also, in the same way",col:"<em>Likewise,</em> + S V",n:"<b>挨拶への「こちらこそ」</b>でも使う。"},
+ {w:"alternatively",p:"adv.",j:"あるいは、代わりに",d:["同様に","加えて","したがって"],ex:[{e:"Take the train. Alternatively, drive.",t:"電車で。あるいは車で。"},{e:"Alternatively, we could postpone.",t:"代わりに延期もできる。"},{e:"Use email, or alternatively, call.",t:"メール、または電話で。"}],syn:"or, instead, as an alternative",col:"<em>Alternatively,</em> + S V",n:"<b>選択肢を提示する formal 語</b>。"},
+ {w:"essentially",p:"adv.",j:"本質的に、要するに",d:["表面的に","部分的に","稀に"],ex:[{e:"Essentially, the plan failed.",t:"要するに、計画は失敗。"},{e:"The two are essentially the same.",t:"その2つは本質的に同じ。"},{e:"Essentially, we need more time.",t:"本質的に、もっと時間が要る。"}],syn:"basically, fundamentally",col:"<em>Essentially,</em> + S V",n:"<b>「要するに」のまとめで頻出</b>。"},
+ {w:"specifically",p:"adv.",j:"特に、具体的に",d:["一般的に","曖昧に","稀に"],ex:[{e:"Specifically, we need three things.",t:"具体的に3つ必要。"},{e:"This is specifically for members.",t:"これは特に会員向け。"},{e:"I'm asking about that specifically.",t:"特にそのことを聞いている。"}],syn:"particularly, in particular",col:"<em>specifically</em> for / about",n:"<b>specific (具体的) の副詞</b>。"},
+ {w:"complimentary",p:"adj.",j:"無料の、賞賛の",d:["有料の","批判的な","限定的な"],ex:[{e:"Complimentary breakfast is included.",t:"無料朝食付き。"},{e:"He made complimentary remarks.",t:"彼は賞賛的なコメントをした。"},{e:"We received complimentary tickets.",t:"無料チケットを受け取った。"}],syn:"free, gratis / praising",col:"<em>complimentary</em> breakfast / drinks",n:"<b>complementary (補完的) と1文字違い</b>。"},
+ {w:"complementary",p:"adj.",j:"補完的な、相補的な",d:["対立する","独立した","賞賛の"],ex:[{e:"Their skills are complementary.",t:"彼らのスキルは相互補完的。"},{e:"Tea and biscuits are complementary.",t:"紅茶とビスケットは相性が良い。"},{e:"They have complementary roles.",t:"彼らは補完的な役割を持つ。"}],syn:"matching, harmonious",col:"<em>complementary</em> skills / roles",n:"<b>complimentary (無料) と1文字違い</b>。"},
+ {w:"council",p:"n.",j:"議会、評議会",d:["助言","会議","委員会の助言者"],ex:[{e:"The city council met yesterday.",t:"市議会は昨日開かれた。"},{e:"She serves on the council.",t:"彼女は評議会に務める。"},{e:"The council approved the budget.",t:"議会は予算を承認した。"}],syn:"committee, board, assembly",col:"<em>city / town</em> council",n:"<b>counsel (助言) と発音同じ・意味違い</b>。"},
+ {w:"counsel",p:"n./v.",j:"助言／助言する",d:["命令","強制","批判"],ex:[{e:"She gave wise counsel.",t:"彼女は賢明な助言をした。"},{e:"He counseled patience.",t:"彼は忍耐を勧めた。"},{e:"Legal counsel is recommended.",t:"法律相談を勧める。"}],syn:"advice, advise, recommend",col:"<em>legal</em> counsel",n:"<b>council (議会) と発音同じ</b>。counselor (相談員)。"},
+ {w:"stationary",p:"adj.",j:"静止した、動かない",d:["動く","可動の","流動的な"],ex:[{e:"The car is stationary.",t:"その車は止まっている。"},{e:"A stationary object doesn't move.",t:"静止物は動かない。"},{e:"Sales have been stationary.",t:"売上は停滞している。"}],syn:"motionless, still, fixed",col:"<em>stationary</em> object / vehicle",n:"<b>stationery (文房具) と1文字違い</b>。"},
+ {w:"stationery",p:"n.",j:"文房具",d:["静止","事務所","機材"],ex:[{e:"We need to order stationery.",t:"文房具を発注する必要がある。"},{e:"The stationery store closed.",t:"その文房具店は閉店。"},{e:"Stationery includes pens and paper.",t:"文房具にはペン・紙を含む。"}],syn:"office supplies",col:"<em>office</em> stationery",n:"<b>stationary (静止) と1文字違い</b>。"},
+ {w:"breach",p:"n./v.",j:"違反／破る",d:["遵守","成立","維持"],ex:[{e:"This is a breach of contract.",t:"これは契約違反。"},{e:"Security was breached.",t:"セキュリティが破られた。"},{e:"Data breach is a serious concern.",t:"データ漏洩は重大な懸念。"}],syn:"violation, infringement / violate",col:"<em>breach of</em> contract / security",n:"<b>data breach (情報漏洩) は近年頻出</b>。"},
+ {w:"announce",p:"v.",j:"発表する、告知する",d:["隠す","否定する","破棄する"],ex:[{e:"The CEO announced the merger.",t:"CEOが合併を発表。"},{e:"They announced new products.",t:"新製品を発表した。"},{e:"Please announce the decision.",t:"決定を発表してください。"}],syn:"declare, proclaim",col:"announce <em>a decision / merger</em>",n:"<b>announcement (発表) も頻出</b>。"},
+ {w:"establish",p:"v.",j:"設立する、確立する",d:["解体する","破壊する","破棄する"],ex:[{e:"The company was established in 1990.",t:"会社は1990年設立。"},{e:"Establish a reputation takes time.",t:"評判確立には時間がかかる。"},{e:"We need to establish ground rules.",t:"基本ルールを定める必要がある。"}],syn:"found, set up, create",col:"establish <em>a company / reputation</em>",n:"<b>established (確立した) で形容詞用法</b>。"},
+ {w:"finalize",p:"v.",j:"完成させる、最終決定する",d:["開始する","破棄する","延期する"],ex:[{e:"Let's finalize the contract.",t:"契約を最終決定しましょう。"},{e:"Plans are being finalized.",t:"計画は最終調整中。"},{e:"Please finalize by Friday.",t:"金曜までに完成させて。"}],syn:"complete, conclude",col:"finalize <em>a contract / plan</em>",n:"<b>final (最終) の動詞形</b>。"},
+ {w:"organize",p:"v.",j:"整理する、組織する",d:["散らかす","解体する","破棄する"],ex:[{e:"She organized the event.",t:"彼女がイベントを組織した。"},{e:"Organize your files.",t:"ファイルを整理して。"},{e:"They organized a fundraiser.",t:"募金活動を企画した。"}],syn:"arrange, coordinate",col:"organize <em>an event / files</em>",n:"<b>organization (組織) も超頻出</b>。"},
+ {w:"investigate",p:"v.",j:"調査する、捜査する",d:["無視する","隠す","破棄する"],ex:[{e:"Police investigated the case.",t:"警察は事件を捜査した。"},{e:"We must investigate the issue.",t:"問題を調査せねば。"},{e:"The committee is investigating.",t:"委員会は調査中。"}],syn:"examine, look into, inquire",col:"investigate <em>a case / a matter</em>",n:"<b>investigation (調査) も頻出</b>。"},
+ {w:"declare",p:"v.",j:"宣言する、申告する",d:["隠す","否定する","破棄する"],ex:[{e:"He declared his intentions.",t:"彼は意向を宣言した。"},{e:"Declare any items at customs.",t:"税関で品目を申告。"},{e:"Bankruptcy was declared.",t:"破産が宣告された。"}],syn:"announce, state, proclaim",col:"declare <em>items / war / bankruptcy</em>",n:"<b>declaration (宣言) も頻出</b>。"},
+ {w:"settle",p:"v.",j:"解決する、定住する",d:["放棄する","継続する","延期する"],ex:[{e:"They settled the dispute.",t:"彼らは紛争を解決した。"},{e:"She settled in Tokyo.",t:"彼女は東京に定住した。"},{e:"Settle the bill, please.",t:"勘定をお願いします。"}],syn:"resolve, conclude / inhabit",col:"settle <em>a dispute / a bill</em>",n:"<b>settlement (解決、移住地) も多義</b>。"},
+ {w:"persuade",p:"v.",j:"説得する",d:["脅迫する","強制する","否定する"],ex:[{e:"She persuaded him to wait.",t:"彼女は彼に待つよう説得。"},{e:"We were persuaded by his argument.",t:"彼の議論に説得された。"},{e:"It's hard to persuade her.",t:"彼女を説得するのは難しい。"}],syn:"convince, talk into",col:"persuade <em>someone to do</em>",n:"<b>persuasive (説得力のある) も頻出</b>。"},
+ {w:"convince",p:"v.",j:"納得させる、確信させる",d:["否定する","隠す","脅す"],ex:[{e:"He convinced me to invest.",t:"彼は私に投資を納得させた。"},{e:"I'm convinced of her ability.",t:"彼女の能力を確信している。"},{e:"Convince them with data.",t:"データで納得させて。"}],syn:"persuade, assure",col:"convince <em>someone of / to do</em>",n:"<b>convinced (納得した) で形容詞用法</b>。"},
+ {w:"recommend",p:"v.",j:"推薦する、勧める",d:["拒否する","禁止する","軽視する"],ex:[{e:"I recommend this book.",t:"この本を推薦する。"},{e:"She was recommended for the job.",t:"彼女はその仕事に推薦された。"},{e:"Doctors recommend exercise.",t:"医師は運動を勧める。"}],syn:"suggest, advise, endorse",col:"recommend <em>that S V (原形)</em>",n:"<b>recommend that S V (原形)</b> の仮定法現在に注意。"},
+ {w:"undoubtedly",p:"adv.",j:"間違いなく、疑いなく",d:["おそらく","稀に","曖昧に"],ex:[{e:"He is undoubtedly the best.",t:"彼は間違いなく最高。"},{e:"Undoubtedly, this will succeed.",t:"間違いなく成功する。"},{e:"She undoubtedly knows the answer.",t:"彼女は確実に答えを知る。"}],syn:"certainly, definitely",col:"<em>Undoubtedly,</em> + S V",n:"<b>doubt (疑い) の派生</b>。"},
+ {w:"presumably",p:"adv.",j:"おそらく、たぶん",d:["確実に","稀に","明確に"],ex:[{e:"Presumably, he forgot.",t:"おそらく彼は忘れた。"},{e:"She is presumably out of town.",t:"彼女はおそらく外出中。"},{e:"Presumably, the meeting is canceled.",t:"会議はたぶん中止。"}],syn:"supposedly, probably",col:"<em>Presumably,</em> + S V",n:"<b>presume (推定する) の副詞</b>。"},
+ {w:"ultimately",p:"adv.",j:"最終的に、結局",d:["最初に","部分的に","臨時に"],ex:[{e:"Ultimately, we succeeded.",t:"最終的に成功した。"},{e:"This is ultimately your choice.",t:"これは結局あなたの選択。"},{e:"Ultimately, customers decide.",t:"最終的に顧客が決める。"}],syn:"eventually, finally, in the end",col:"<em>Ultimately,</em> + S V",n:"<b>ultimate (究極の) の副詞</b>。"},
+ {w:"increasingly",p:"adv.",j:"ますます、増加して",d:["減少して","稀に","一定に"],ex:[{e:"The market is increasingly competitive.",t:"市場は競争が増している。"},{e:"Increasingly, people work from home.",t:"在宅勤務が増えている。"},{e:"It's increasingly difficult.",t:"ますます難しくなっている。"}],syn:"more and more",col:"<em>increasingly</em> + 形容詞 / 動詞",n:"<b>increase (増加) の副詞</b>。"},
+ {w:"frequently",p:"adv.",j:"頻繁に",d:["稀に","一度も","常に"],ex:[{e:"She frequently travels overseas.",t:"彼女は頻繁に海外出張する。"},{e:"FAQ = Frequently Asked Questions.",t:"FAQ = よくある質問。"},{e:"This bus runs frequently.",t:"このバスは頻繁に運行する。"}],syn:"often, regularly",col:"<em>frequently</em> + 動詞",n:"<b>frequency (頻度) も頻出</b>。"},
+ {w:"warranty",p:"n.",j:"保証、保証書",d:["請求書","契約","返品"],ex:[{e:"This comes with a 2-year warranty.",t:"これは2年保証付き。"},{e:"The warranty has expired.",t:"保証は失効した。"},{e:"Read the warranty terms.",t:"保証規約をお読みください。"}],syn:"guarantee, assurance",col:"<em>extended / limited</em> warranty",n:"<b>under warranty (保証期間中) で頻出</b>。"},
+ {w:"clause",p:"n.",j:"条項、節",d:["序文","結論","契約全体"],ex:[{e:"The contract has a penalty clause.",t:"契約に違約金条項あり。"},{e:"Please review clause 5.",t:"第5条をご確認を。"},{e:"The clause was disputed.",t:"その条項は争点となった。"}],syn:"provision, stipulation",col:"<em>penalty / termination</em> clause",n:"<b>発音 /klɔːz/</b>。契約書頻出。"},
+ {w:"provision",p:"n.",j:"条項、供給",d:["違反","撤回","廃止"],ex:[{e:"The provision is clear.",t:"その条項は明確。"},{e:"Provision of clean water is vital.",t:"清浄水の供給は不可欠。"},{e:"Make provisions for emergencies.",t:"緊急時の備えを。"}],syn:"clause, supply / preparation",col:"<em>contract / legal</em> provision",n:"<b>条項と供給の2義</b>。"},
+ {w:"prospect",p:"n.",j:"見込み、可能性",d:["過去","結果","現実"],ex:[{e:"The prospects are good.",t:"見込みは良い。"},{e:"He has bright prospects.",t:"彼は明るい未来がある。"},{e:"The prospect of rain worries me.",t:"雨の可能性が心配。"}],syn:"possibility, outlook, chance",col:"<em>bright / future</em> prospects",n:"<b>prospective (見込みの) も派生</b>。"},
+ {w:"summary",p:"n.",j:"要約、まとめ",d:["詳細","原文","発表"],ex:[{e:"Give me a summary, please.",t:"要約をお願いします。"},{e:"The summary is on page 1.",t:"要約は1ページ目。"},{e:"In summary, sales rose.",t:"要するに、売上は上昇。"}],syn:"synopsis, overview",col:"<em>brief / executive</em> summary",n:"<b>summarize (要約する) も頻出</b>。"},
+ {w:"overview",p:"n.",j:"概要、全体像",d:["詳細","部分","結論"],ex:[{e:"Here is an overview of the plan.",t:"計画の概要です。"},{e:"The overview was clear.",t:"概要は明確だった。"},{e:"Give me a quick overview.",t:"簡単な概要を。"}],syn:"summary, outline",col:"<em>brief / general</em> overview",n:"<b>summary より「全体像」のニュアンス</b>。"},
+ {w:"reconcile",p:"v.",j:"和解させる、調和させる",d:["対立させる","分離する","破棄する"],ex:[{e:"We reconciled the two accounts.",t:"2つの口座を照合した。"},{e:"They reconciled after the dispute.",t:"紛争後に和解した。"},{e:"It's hard to reconcile the figures.",t:"数字を一致させるのは難しい。"}],syn:"settle, harmonize, resolve",col:"reconcile <em>differences / accounts</em>",n:"<b>会計の「照合」とビジネスの「和解」両義</b>。"},
+ {w:"intervene",p:"v.",j:"介入する、仲裁する",d:["傍観する","無視する","退却する"],ex:[{e:"The manager intervened in the dispute.",t:"管理職が紛争に介入した。"},{e:"We had to intervene quickly.",t:"迅速に介入せねばならなかった。"},{e:"He intervened to stop the argument.",t:"彼は口論を止めに入った。"}],syn:"step in, mediate",col:"intervene <em>in</em> ~",n:"<b>intervention (介入) も頻出</b>。"},
+ {w:"collaborate",p:"v.",j:"協力する、共同で行う",d:["競争する","拒否する","独占する"],ex:[{e:"Teams collaborate across regions.",t:"チームは地域を超えて協力する。"},{e:"We collaborated on the project.",t:"プロジェクトで共同した。"},{e:"She collaborates with experts.",t:"彼女は専門家と協力する。"}],syn:"cooperate, work together",col:"collaborate <em>with / on</em> ~",n:"<b>collaboration (協働), collaborative (共同の) も頻出</b>。"},
+ {w:"coordinate",p:"v.",j:"調整する、連携させる",d:["分断する","対立させる","放置する"],ex:[{e:"She coordinates the team.",t:"彼女がチームを取りまとめる。"},{e:"Coordinate with HR on this.",t:"これは人事と調整して。"},{e:"The departments must coordinate.",t:"部署間で連携が必要。"}],syn:"organize, arrange, synchronize",col:"coordinate <em>efforts / a schedule</em>",n:"<b>coordinator (調整役) も頻出</b>。"},
+ {w:"supervise",p:"v.",j:"監督する、管理する",d:["放置する","従う","欠勤する"],ex:[{e:"She supervises ten employees.",t:"彼女は10人を監督する。"},{e:"Supervise the new interns.",t:"新人インターンを監督して。"},{e:"Work is closely supervised.",t:"作業は綿密に監督される。"}],syn:"oversee, manage, monitor",col:"supervise <em>staff / a project</em>",n:"<b>supervisor (上司、監督者) も頻出</b>。"},
+ {w:"administer",p:"v.",j:"運営する、管理する",d:["放置する","破棄する","拒否する"],ex:[{e:"She administers the fund.",t:"彼女は基金を運営する。"},{e:"The test will be administered Friday.",t:"試験は金曜に実施される。"},{e:"Administer the program carefully.",t:"プログラムを慎重に運営して。"}],syn:"manage, run, oversee",col:"administer <em>a program / a test</em>",n:"<b>administration (運営), administrator (管理者) も派生</b>。"},
+ {w:"designate",p:"v.",j:"指定する、任命する",d:["却下する","解任する","訂正する"],ex:[{e:"This is a designated smoking area.",t:"ここは指定喫煙所。"},{e:"She was designated as leader.",t:"彼女はリーダーに任命された。"},{e:"Use the designated parking.",t:"指定駐車場を使って。"}],syn:"appoint, assign, specify",col:"<em>designated</em> area / driver",n:"<b>designated 〜 (指定された) でPart7頻出</b>。"},
+ {w:"commence",p:"v.",j:"始める、開始する",d:["終える","延期する","中止する"],ex:[{e:"The meeting will commence at 10.",t:"会議は10時に始まる。"},{e:"Construction commences next month.",t:"建設は来月開始。"},{e:"Please commence when ready.",t:"準備ができ次第開始を。"}],syn:"begin, start, initiate",col:"commence <em>operations / a project</em>",n:"<b>start の formal 版</b>。"},
+ {w:"terminate",p:"v.",j:"終了する、解約する",d:["開始する","継続する","延長する"],ex:[{e:"The contract was terminated.",t:"契約は解除された。"},{e:"They terminated his employment.",t:"彼の雇用を終了した。"},{e:"The service will terminate Friday.",t:"サービスは金曜終了。"}],syn:"end, cancel, conclude",col:"terminate <em>a contract / employment</em>",n:"<b>termination (終了、解雇) も頻出</b>。"},
+ {w:"competent",p:"adj.",j:"有能な、適格な",d:["無能な","怠惰な","臨時の"],ex:[{e:"She is a competent manager.",t:"彼女は有能な管理職。"},{e:"Competent staff are valued.",t:"有能な社員は重宝される。"},{e:"He is competent in three languages.",t:"彼は3か国語に堪能。"}],syn:"capable, skilled, proficient",col:"<em>competent</em> manager / staff",n:"<b>competence (能力) も頻出。incompetent (無能) の対</b>。"},
+ {w:"proficient",p:"adj.",j:"熟達した、堪能な",d:["未熟な","初心者の","怠惰な"],ex:[{e:"She is proficient in Excel.",t:"彼女はExcelに熟達。"},{e:"Proficient writers are in demand.",t:"熟練ライターは需要がある。"},{e:"He became proficient quickly.",t:"彼は早く熟達した。"}],syn:"skilled, expert, adept",col:"proficient <em>in / at</em> ~",n:"<b>proficiency (熟達) も頻出</b>。"},
+ {w:"reliable",p:"adj.",j:"信頼できる、頼りになる",d:["不安定な","怪しい","臨時の"],ex:[{e:"He is a reliable employee.",t:"彼は信頼できる社員。"},{e:"We need reliable suppliers.",t:"信頼できる仕入先が必要。"},{e:"The data is reliable.",t:"そのデータは信頼できる。"}],syn:"dependable, trustworthy",col:"<em>reliable</em> supplier / source",n:"<b>reliability (信頼性) も頻出。rely (頼る) の派生</b>。"},
+ {w:"punctual",p:"adj.",j:"時間厳守の",d:["遅刻する","不規則な","柔軟な"],ex:[{e:"She is always punctual.",t:"彼女は常に時間厳守。"},{e:"Punctual delivery is guaranteed.",t:"時間通りの配達を保証。"},{e:"Please be punctual for meetings.",t:"会議には時間厳守で。"}],syn:"on time, prompt, timely",col:"<em>punctual</em> arrival / delivery",n:"<b>punctuality (時間厳守) も頻出</b>。"},
+ {w:"courteous",p:"adj.",j:"礼儀正しい、丁寧な",d:["無礼な","怠惰な","攻撃的な"],ex:[{e:"Staff are courteous to customers.",t:"スタッフは客に礼儀正しい。"},{e:"A courteous reply is appreciated.",t:"丁寧な返答に感謝。"},{e:"He is always courteous.",t:"彼は常に礼儀正しい。"}],syn:"polite, respectful, civil",col:"<em>courteous</em> service / staff",n:"<b>courtesy (礼儀) も頻出</b>。"},
+ {w:"thorough",p:"adj.",j:"徹底的な、入念な",d:["雑な","表面的な","怠惰な"],ex:[{e:"A thorough review is needed.",t:"徹底的な見直しが必要。"},{e:"She is thorough in her work.",t:"彼女は仕事に徹底的。"},{e:"Conduct a thorough investigation.",t:"徹底調査を行って。"}],syn:"complete, meticulous",col:"<em>thorough</em> review / investigation",n:"<b>発音 /θə́ːroʊ/。thoroughly も頻出</b>。"},
+ {w:"prominent",p:"adj.",j:"著名な、目立つ",d:["無名の","隠れた","平凡な"],ex:[{e:"He is a prominent figure.",t:"彼は著名人。"},{e:"The logo is in a prominent position.",t:"ロゴは目立つ位置に。"},{e:"She plays a prominent role.",t:"彼女は重要な役割を担う。"}],syn:"famous, notable, leading",col:"<em>prominent</em> figure / role",n:"<b>prominence (著名さ) も頻出</b>。"},
+ {w:"exemplary",p:"adj.",j:"模範的な、優れた",d:["平凡な","劣った","典型的な"],ex:[{e:"Her work is exemplary.",t:"彼女の仕事は模範的。"},{e:"Exemplary service earns loyalty.",t:"模範的サービスは忠誠を生む。"},{e:"He showed exemplary behavior.",t:"彼は模範的な振る舞いをした。"}],syn:"outstanding, model, ideal",col:"<em>exemplary</em> service / behavior",n:"<b>example (例) の派生で「模範となる」</b>。"},
+ {w:"incentive",p:"n.",j:"動機付け、報奨",d:["罰則","契約","損失"],ex:[{e:"Bonuses are a great incentive.",t:"ボーナスは良い動機付け。"},{e:"We offer incentives for sales.",t:"営業に報奨を提供する。"},{e:"Tax incentives attract investment.",t:"税制優遇が投資を引きつける。"}],syn:"motivation, reward, stimulus",col:"<em>financial / tax</em> incentive",n:"<b>「やる気を出させるもの」が核</b>。"},
+ {w:"turnover",p:"n.",j:"離職率、売上高",d:["利益","在庫","負債"],ex:[{e:"Employee turnover is high.",t:"離職率が高い。"},{e:"Annual turnover reached $1M.",t:"年間売上高は100万ドルに。"},{e:"We reduced staff turnover.",t:"社員の離職を減らした。"}],syn:"sales / staff churn",col:"<em>staff / annual</em> turnover",n:"<b>「離職率」と「総売上」の2義</b>。文脈で判別。"},
+ {w:"overhead",p:"n.",j:"間接費、経常経費",d:["利益","売上","資産"],ex:[{e:"We need to reduce overhead.",t:"間接費を削減する必要がある。"},{e:"Overhead costs are rising.",t:"経常経費が上昇中。"},{e:"Low overhead means more profit.",t:"低い間接費は利益増を意味する。"}],syn:"operating costs, expenses",col:"<em>overhead</em> costs",n:"<b>家賃・光熱費など「間接的にかかる費用」</b>。"},
+ {w:"premium",p:"n./adj.",j:"割増金、高級な",d:["割引","標準","無料"],ex:[{e:"Premium members get extras.",t:"プレミアム会員は特典付き。"},{e:"Pay a premium for quality.",t:"品質には割増を払う。"},{e:"Insurance premiums increased.",t:"保険料が上がった。"}],syn:"surcharge / high-end",col:"<em>premium</em> service / membership",n:"<b>「割増料金」「保険料」「高級な」と多義</b>。"},
+ {w:"quota",p:"n.",j:"ノルマ、割当",d:["余剰","在庫","利益"],ex:[{e:"She exceeded her sales quota.",t:"彼女は営業ノルマを超えた。"},{e:"The quota was set high.",t:"ノルマは高く設定された。"},{e:"Import quotas were introduced.",t:"輸入割当が導入された。"}],syn:"target, allocation, limit",col:"<em>sales / import</em> quota",n:"<b>発音 /kwóʊtə/</b>。"},
+ {w:"dividend",p:"n.",j:"配当金",d:["負債","税金","経費"],ex:[{e:"Shareholders receive dividends.",t:"株主は配当を受け取る。"},{e:"Dividends were paid quarterly.",t:"配当は四半期ごと支払われた。"},{e:"The dividend increased this year.",t:"今年配当が増えた。"}],syn:"payout, return, share",col:"<em>annual / quarterly</em> dividend",n:"<b>株式投資の文脈で頻出</b>。"},
+ {w:"recession",p:"n.",j:"景気後退、不況",d:["好況","成長","拡大"],ex:[{e:"The economy entered a recession.",t:"経済は不況に入った。"},{e:"Recession affects all sectors.",t:"不況は全業種に影響。"},{e:"They survived the recession.",t:"彼らは不況を乗り切った。"}],syn:"downturn, slump, depression",col:"<em>economic</em> recession",n:"<b>boom (好況) の対</b>。"},
+ {w:"layoff",p:"n.",j:"一時解雇、人員削減",d:["採用","昇進","研修"],ex:[{e:"The company announced layoffs.",t:"会社は人員削減を発表。"},{e:"Layoffs affected 200 workers.",t:"解雇は200人に影響。"},{e:"He survived the layoffs.",t:"彼は解雇を免れた。"}],syn:"job cuts, redundancy",col:"<em>mass / temporary</em> layoffs",n:"<b>lay off (解雇する) の名詞形</b>。"},
+ {w:"premise",p:"n.",j:"前提",d:["結論","結果","予測"],ex:[{e:"The argument rests on a false premise.",t:"その議論は誤った前提に基づく。"},{e:"Accept the basic premise.",t:"基本前提を受け入れて。"},{e:"His premise is questionable.",t:"彼の前提は疑わしい。"}],syn:"assumption, basis, hypothesis",col:"<em>basic / false</em> premise",n:"<b>premises (複数=敷地) と区別</b>。"},
+ {w:"consensus",p:"n.",j:"合意、総意",d:["対立","分裂","個別意見"],ex:[{e:"We reached a consensus.",t:"合意に達した。"},{e:"There is no consensus yet.",t:"まだ総意がない。"},{e:"Build consensus before acting.",t:"行動前に合意形成を。"}],syn:"agreement, accord",col:"<em>reach / build</em> consensus",n:"<b>reach a consensus (合意に達する) で頻出</b>。"},
+ {w:"whereas",p:"conj.",j:"一方で、〜なのに",d:["したがって","〜なら","〜のために"],ex:[{e:"He likes coffee, whereas she prefers tea.",t:"彼はコーヒー、一方彼女は紅茶。"},{e:"Sales rose in Asia, whereas they fell in Europe.",t:"アジアで売上増、一方欧州で減。"},{e:"Whereas the plan failed, the new one worked.",t:"旧計画は失敗、一方新計画は成功。"}],syn:"while, although",col:"S V <em>whereas</em> S V",n:"<b>対比を表す。while より formal</b>。"},
+ {w:"nonetheless",p:"adv.",j:"それにもかかわらず",d:["したがって","加えて","以前に"],ex:[{e:"It was hard. Nonetheless, we succeeded.",t:"難しかった。それでも成功。"},{e:"Nonetheless, the plan proceeded.",t:"それでも計画は進んだ。"},{e:"She was tired; nonetheless, she finished.",t:"疲れていたが、やり遂げた。"}],syn:"nevertheless, however, still",col:"<em>Nonetheless,</em> + S V",n:"<b>nevertheless とほぼ同義</b>。"},
+ {w:"thereby",p:"adv.",j:"それによって",d:["しかし","以前に","なぜなら"],ex:[{e:"He saved money, thereby reducing costs.",t:"彼は節約し、それで費用を削減。"},{e:"They merged, thereby gaining market share.",t:"合併し、それで市場占有率を得た。"},{e:"Automate tasks, thereby saving time.",t:"自動化し、それで時間節約。"}],syn:"in that way, as a result",col:"~, <em>thereby</em> doing ~",n:"<b>結果を導く formal 語。後ろは動名詞が多い</b>。"},
+ {w:"henceforth",p:"adv.",j:"今後は、これ以降",d:["以前は","昨日","一時的に"],ex:[{e:"Henceforth, all meetings are online.",t:"今後、全会議はオンライン。"},{e:"This rule applies henceforth.",t:"この規則は今後適用される。"},{e:"Henceforth, please use this form.",t:"今後はこの用紙を使って。"}],syn:"from now on, hereafter",col:"<em>Henceforth,</em> + S V",n:"<b>非常に formal。規約・通知で使う</b>。"},
+ {w:"notwithstanding",p:"prep.",j:"〜にもかかわらず",d:["〜のために","〜の代わりに","〜について"],ex:[{e:"Notwithstanding the delay, we finished.",t:"遅延にもかかわらず完了した。"},{e:"Notwithstanding his age, he works hard.",t:"年齢にもかかわらず働く。"},{e:"The plan proceeded, objections notwithstanding.",t:"反対にもかかわらず計画は進んだ。"}],syn:"despite, in spite of",col:"<em>notwithstanding</em> + 名詞",n:"<b>despite の非常にformalな語。後置も可能</b>。"},
+ {w:"comprise",p:"v.",j:"構成する、〜から成る",d:["分解する","除外する","破棄する"],ex:[{e:"The team comprises five members.",t:"チームは5人で構成。"},{e:"The report comprises three sections.",t:"報告書は3部構成。"},{e:"The committee is comprised of experts.",t:"委員会は専門家で構成される。"}],syn:"consist of, be made up of",col:"comprise <em>several parts</em>",n:"<b>comprise = consist of。be comprised of も使われる</b>。"},
+ {w:"constitute",p:"v.",j:"構成する、〜とみなされる",d:["破壊する","除外する","否定する"],ex:[{e:"Women constitute 60% of staff.",t:"女性が社員の60%を占める。"},{e:"This constitutes a breach.",t:"これは違反とみなされる。"},{e:"Five members constitute a quorum.",t:"5人で定足数を構成する。"}],syn:"make up, form, amount to",col:"constitute <em>a majority / a breach</em>",n:"<b>constitution (構成、憲法) も派生</b>。"},
+ {w:"entail",p:"v.",j:"伴う、必要とする",d:["除外する","軽減する","拒否する"],ex:[{e:"This job entails travel.",t:"この仕事は出張を伴う。"},{e:"The plan entails some risk.",t:"その計画はリスクを伴う。"},{e:"What does the role entail?",t:"その役割は何を伴うのか。"}],syn:"involve, require, necessitate",col:"entail <em>risk / responsibility</em>",n:"<b>involve とほぼ同義だが formal</b>。"},
+ {w:"warrant",p:"v.",j:"正当化する、保証する",d:["禁止する","否定する","拒否する"],ex:[{e:"This warrants further investigation.",t:"これはさらなる調査を要する。"},{e:"The situation warrants caution.",t:"状況は警戒を正当化する。"},{e:"Nothing warrants such behavior.",t:"その振る舞いを正当化するものはない。"}],syn:"justify, deserve, merit",col:"warrant <em>investigation / attention</em>",n:"<b>名詞「令状、保証」もあり。warranty と関連</b>。"},
+ {w:"prompt",p:"v./adj.",j:"促す／迅速な",d:["遅らせる／遅い","妨げる","抑制する"],ex:[{e:"The news prompted action.",t:"その知らせが行動を促した。"},{e:"A prompt reply is appreciated.",t:"迅速な返答に感謝。"},{e:"This prompted us to change.",t:"これが変更を促した。"}],syn:"trigger, cause / quick",col:"prompt <em>action</em> / <em>prompt</em> reply",n:"<b>動詞「促す」と形容詞「迅速な」。promptly (迅速に) も頻出</b>。"},
+ {w:"cease",p:"v.",j:"やめる、停止する",d:["始める","継続する","促進する"],ex:[{e:"Production ceased last year.",t:"生産は昨年停止した。"},{e:"Cease all operations immediately.",t:"全業務を直ちに停止。"},{e:"The noise finally ceased.",t:"騒音がついに止んだ。"}],syn:"stop, halt, discontinue",col:"cease <em>operations / production</em>",n:"<b>stop の formal 版。cease to do も</b>。"},
+ {w:"derive",p:"v.",j:"得る、引き出す、由来する",d:["与える","破棄する","拒否する"],ex:[{e:"We derive income from sales.",t:"売上から収入を得る。"},{e:"The word derives from Latin.",t:"その語はラテン語由来。"},{e:"She derives satisfaction from work.",t:"彼女は仕事に満足を得る。"}],syn:"obtain, gain, originate",col:"derive <em>from</em> ~",n:"<b>derivative (派生物、金融商品) も派生</b>。"},
+ {w:"incur",p:"v.",j:"招く、被る",d:["避ける","防ぐ","返済する"],ex:[{e:"We incurred extra costs.",t:"追加費用が発生した。"},{e:"He incurred a penalty.",t:"彼は罰金を被った。"},{e:"Incur debt to expand.",t:"拡大のため借金を負う。"}],syn:"sustain, suffer, bring upon",col:"incur <em>costs / debt / a penalty</em>",n:"<b>incur costs (費用が発生する) で頻出</b>。"},
+ {w:"deduct",p:"v.",j:"差し引く、控除する",d:["加える","返金する","請求する"],ex:[{e:"Tax is deducted from salary.",t:"税は給与から控除される。"},{e:"Deduct the deposit from the total.",t:"合計から手付金を引いて。"},{e:"Expenses can be deducted.",t:"経費は控除できる。"}],syn:"subtract, take off",col:"deduct <em>from</em> ~",n:"<b>deduction (控除) も頻出。add の対</b>。"},
+ {w:"substantially",p:"adv.",j:"大幅に、相当に",d:["わずかに","稀に","曖昧に"],ex:[{e:"Costs rose substantially.",t:"費用が大幅に上昇。"},{e:"Sales improved substantially.",t:"売上が相当改善した。"},{e:"The two are substantially different.",t:"その2つは大きく異なる。"}],syn:"considerably, significantly",col:"<em>substantially</em> + 動詞 / 形容詞",n:"<b>substantial (相当な) の副詞</b>。"},
+ {w:"predominantly",p:"adv.",j:"主に、大部分は",d:["稀に","部分的に","均等に"],ex:[{e:"The audience was predominantly young.",t:"観客は主に若者だった。"},{e:"We serve predominantly local clients.",t:"主に地元客に対応する。"},{e:"The area is predominantly residential.",t:"その地域は主に住宅地。"}],syn:"mainly, mostly, largely",col:"<em>predominantly</em> + 形容詞",n:"<b>predominant (支配的な) の副詞</b>。"},
+ {w:"consecutive",p:"adj.",j:"連続した",d:["断続的な","個別の","稀な"],ex:[{e:"Three consecutive wins.",t:"3連勝。"},{e:"Sales rose for five consecutive months.",t:"5ヶ月連続で売上増。"},{e:"She worked ten consecutive days.",t:"彼女は10日連続で働いた。"}],syn:"successive, continuous, in a row",col:"<em>consecutive</em> days / months",n:"<b>successive と類義。「連続した」</b>。"},
+ {w:"preliminary",p:"adj.",j:"予備の、準備の",d:["最終の","公式の","確定の"],ex:[{e:"Preliminary results look good.",t:"予備結果は良好。"},{e:"This is a preliminary draft.",t:"これは予備草稿。"},{e:"Preliminary talks began.",t:"予備交渉が始まった。"}],syn:"initial, preparatory, introductory",col:"<em>preliminary</em> results / draft",n:"<b>final (最終) の対。tentative と類義</b>。"},
+ {w:"subsequent",p:"adj.",j:"その後の、続く",d:["以前の","同時の","最初の"],ex:[{e:"Subsequent meetings were canceled.",t:"その後の会議は中止された。"},{e:"In subsequent years, sales grew.",t:"その後の数年で売上が成長。"},{e:"Subsequent to the merger, jobs were cut.",t:"合併後、人員削減された。"}],syn:"following, ensuing, later",col:"<em>subsequent</em> meetings / years",n:"<b>subsequently (その後) の形容詞形。previous の対</b>。"},
+ {w:"adjacent",p:"adj.",j:"隣接した、近接の",d:["遠い","分離した","内部の"],ex:[{e:"The office is adjacent to the bank.",t:"事務所は銀行に隣接。"},{e:"Adjacent rooms share a wall.",t:"隣接する部屋は壁を共有。"},{e:"Park in the adjacent lot.",t:"隣の駐車場に停めて。"}],syn:"neighboring, next to, abutting",col:"adjacent <em>to</em> ~",n:"<b>adjacent to ~ (〜に隣接して) で頻出</b>。"},
+ {w:"mutual",p:"adj.",j:"相互の、共通の",d:["一方的な","個別の","対立する"],ex:[{e:"We have mutual respect.",t:"互いに尊敬し合う。"},{e:"It's a mutual agreement.",t:"相互合意だ。"},{e:"They share mutual interests.",t:"共通の関心を持つ。"}],syn:"reciprocal, shared, common",col:"<em>mutual</em> agreement / benefit",n:"<b>mutually (相互に) も頻出</b>。"},
+ {w:"outage",p:"n.",j:"停電、供給停止",d:["供給","稼働","維持"],ex:[{e:"A power outage hit the area.",t:"その地域で停電が発生。"},{e:"The outage lasted two hours.",t:"停止は2時間続いた。"},{e:"Scheduled outage for maintenance.",t:"保守のための計画停止。"}],syn:"blackout, shutdown",col:"<em>power / service</em> outage",n:"<b>IT・電力の文脈で頻出</b>。"},
+ {w:"deficiency",p:"n.",j:"不足、欠陥",d:["余剰","完成","利点"],ex:[{e:"A vitamin deficiency causes problems.",t:"ビタミン不足が問題を引き起こす。"},{e:"We found a deficiency in the system.",t:"システムに欠陥を発見。"},{e:"Address the deficiencies promptly.",t:"欠陥を速やかに対処して。"}],syn:"shortage, lack, defect",col:"<em>vitamin / structural</em> deficiency",n:"<b>deficient (不足した) も派生。sufficiency の対</b>。"},
+ {w:"substantiate",p:"v.",j:"立証する、裏付ける",d:["否定する","隠す","推測する"],ex:[{e:"Can you substantiate the claim?",t:"その主張を立証できるか。"},{e:"Evidence substantiates the theory.",t:"証拠が理論を裏付ける。"},{e:"The report substantiates our findings.",t:"報告書が我々の発見を裏付ける。"}],syn:"prove, verify, confirm",col:"substantiate <em>a claim / a theory</em>",n:"<b>substance (実体) の派生。「実体を与える=立証」</b>。"},
+ {w:"culminate",p:"v.",j:"頂点に達する、結実する",d:["始まる","停滞する","失敗する"],ex:[{e:"Efforts culminated in success.",t:"努力が成功に結実した。"},{e:"The project culminated in a launch.",t:"プロジェクトは発売で結実。"},{e:"Years of work culminated here.",t:"長年の作業がここに結実。"}],syn:"climax, end up, result in",col:"culminate <em>in</em> ~",n:"<b>culmination (頂点) も派生。culminate in ~ で頻出</b>。"},
+ {w:"reciprocate",p:"v.",j:"お返しする、報いる",d:["無視する","拒否する","奪う"],ex:[{e:"We hope to reciprocate the favor.",t:"恩返しをしたい。"},{e:"She reciprocated his kindness.",t:"彼女は彼の親切に報いた。"},{e:"Trust should be reciprocated.",t:"信頼は相互であるべき。"}],syn:"return, repay, respond in kind",col:"reciprocate <em>a favor / kindness</em>",n:"<b>reciprocal (相互の), mutual と関連</b>。"},
+ {w:"delineate",p:"v.",j:"明確に描く、輪郭を示す",d:["曖昧にする","隠す","破棄する"],ex:[{e:"The plan delineates our goals.",t:"計画は目標を明確に示す。"},{e:"Roles are clearly delineated.",t:"役割は明確に区分される。"},{e:"The contract delineates responsibilities.",t:"契約は責任を明確化する。"}],syn:"outline, define, describe",col:"delineate <em>roles / boundaries</em>",n:"<b>「線引きする=明確化」。formal な語</b>。"},
+ {w:"augment",p:"v.",j:"増やす、増強する",d:["減らす","破壊する","維持する"],ex:[{e:"We augmented the team with experts.",t:"専門家でチームを増強した。"},{e:"This augments our capacity.",t:"これが能力を増強する。"},{e:"Augment income with a side job.",t:"副業で収入を増やす。"}],syn:"increase, boost, supplement",col:"augment <em>capacity / income</em>",n:"<b>augmented reality (AR=拡張現実) も</b>。"},
+ {w:"curtail",p:"v.",j:"削減する、短縮する",d:["拡大する","延長する","増やす"],ex:[{e:"We had to curtail spending.",t:"支出を削減せねばならなかった。"},{e:"Operations were curtailed.",t:"業務が縮小された。"},{e:"Curtail the meeting if needed.",t:"必要なら会議を短縮して。"}],syn:"cut back, reduce, limit",col:"curtail <em>spending / operations</em>",n:"<b>reduce の formal 版。expand の対</b>。"},
+ {w:"disseminate",p:"v.",j:"広める、普及させる",d:["隠す","回収する","破棄する"],ex:[{e:"Disseminate the information widely.",t:"情報を広く普及させて。"},{e:"News was disseminated online.",t:"ニュースはオンラインで広まった。"},{e:"We disseminate best practices.",t:"優良事例を普及させる。"}],syn:"spread, distribute, circulate",col:"disseminate <em>information</em>",n:"<b>dissemination (普及) も派生</b>。"},
+ {w:"replicate",p:"v.",j:"複製する、再現する",d:["破壊する","変更する","隠す"],ex:[{e:"We aim to replicate the success.",t:"成功を再現したい。"},{e:"The results were replicated.",t:"結果は再現された。"},{e:"This model can be replicated.",t:"このモデルは複製可能。"}],syn:"reproduce, duplicate, copy",col:"replicate <em>success / results</em>",n:"<b>replication (複製、再現) も派生</b>。"},
+ {w:"stringent",p:"adj.",j:"厳格な、厳しい",d:["緩い","柔軟な","曖昧な"],ex:[{e:"Stringent rules apply.",t:"厳格な規則が適用される。"},{e:"The standards are stringent.",t:"基準は厳しい。"},{e:"Stringent measures were taken.",t:"厳格な措置が取られた。"}],syn:"strict, rigorous, severe",col:"<em>stringent</em> rules / standards",n:"<b>lenient (寛大な) の対</b>。"},
+ {w:"indispensable",p:"adj.",j:"不可欠な、欠かせない",d:["不要な","補助的な","任意の"],ex:[{e:"She is indispensable to the team.",t:"彼女はチームに不可欠。"},{e:"This tool is indispensable.",t:"この道具は欠かせない。"},{e:"Trust is indispensable.",t:"信頼は不可欠。"}],syn:"essential, vital, crucial",col:"<em>indispensable</em> to / for ~",n:"<b>dispensable (なくてよい) の対</b>。"},
+ {w:"comprehensive",p:"adj.",j:"包括的な、総合的な",d:["部分的な","限定的な","簡略な"],ex:[{e:"A comprehensive review.",t:"包括的な見直し。"},{e:"Comprehensive coverage is offered.",t:"総合補償を提供。"},{e:"We need comprehensive data.",t:"総合的なデータが必要。"}],syn:"thorough, complete, extensive",col:"<em>comprehensive</em> review / plan",n:"<b>comprehensible (理解できる) と区別</b>。"},
+ {w:"unanimous",p:"adj.",j:"全会一致の、満場一致の",d:["分裂した","対立した","個別の"],ex:[{e:"The vote was unanimous.",t:"投票は全会一致だった。"},{e:"A unanimous decision was reached.",t:"満場一致の決定に達した。"},{e:"The board was unanimous.",t:"取締役会は全員一致。"}],syn:"agreed, undisputed",col:"<em>unanimous</em> vote / decision",n:"<b>unanimously (全会一致で) も頻出</b>。"},
+ {w:"pivotal",p:"adj.",j:"極めて重要な、中心的な",d:["些細な","周辺的な","任意の"],ex:[{e:"She played a pivotal role.",t:"彼女は中心的役割を担った。"},{e:"This is a pivotal moment.",t:"これは極めて重要な瞬間。"},{e:"A pivotal decision was made.",t:"決定的な判断が下された。"}],syn:"crucial, central, key",col:"<em>pivotal</em> role / moment",n:"<b>pivot (中心、回転軸) の派生</b>。"},
+ {w:"contingency",p:"n.",j:"不測の事態、緊急時対応",d:["確実性","計画","結果"],ex:[{e:"We have a contingency plan.",t:"緊急時対応計画がある。"},{e:"Prepare for contingencies.",t:"不測の事態に備えて。"},{e:"A contingency fund is wise.",t:"予備費は賢明。"}],syn:"emergency, eventuality",col:"<em>contingency</em> plan / fund",n:"<b>contingency plan (緊急時対応計画) で頻出</b>。"},
+ {w:"discretion",p:"n.",j:"裁量、判断、慎重さ",d:["規則","命令","強制"],ex:[{e:"Use your discretion.",t:"あなたの裁量で。"},{e:"At the manager's discretion.",t:"管理職の判断で。"},{e:"Handle it with discretion.",t:"慎重に扱って。"}],syn:"judgment, prudence, choice",col:"<em>at one's discretion</em>",n:"<b>discretionary (任意の) も派生</b>。"},
+ {w:"proximity",p:"n.",j:"近さ、近接",d:["距離","遠隔","分離"],ex:[{e:"The hotel's proximity to the airport.",t:"ホテルの空港への近さ。"},{e:"In close proximity to the station.",t:"駅のすぐ近くに。"},{e:"Proximity matters for delivery.",t:"配達には近さが重要。"}],syn:"closeness, nearness, vicinity",col:"<em>in proximity to</em> ~",n:"<b>in close proximity to ~ で頻出</b>。"},
+ {w:"threshold",p:"n.",j:"閾値、境界、入口",d:["上限","中間","結果"],ex:[{e:"Sales passed the threshold.",t:"売上が閾値を超えた。"},{e:"The pain threshold varies.",t:"痛みの閾値は人による。"},{e:"On the threshold of success.",t:"成功の入口に。"}],syn:"limit, boundary, starting point",col:"<em>threshold</em> for ~",n:"<b>「敷居」が原義。比喩で「境界値」</b>。"},
+ {w:"surplus",p:"n.",j:"余剰、黒字",d:["赤字","不足","平衡"],ex:[{e:"We have a budget surplus.",t:"予算黒字がある。"},{e:"Surplus stock was sold.",t:"余剰在庫が売られた。"},{e:"A trade surplus was reported.",t:"貿易黒字が報告された。"}],syn:"excess, extra",col:"<em>budget / trade</em> surplus",n:"<b>deficit (赤字) の対</b>。"},
+ {w:"backlog",p:"n.",j:"未処理分、滞り",d:["完了","余剰","在庫切れ"],ex:[{e:"We have a backlog of orders.",t:"未処理の注文が溜まっている。"},{e:"Clear the email backlog.",t:"溜まったメールを処理して。"},{e:"The backlog grew during the holidays.",t:"休暇中に滞りが増えた。"}],syn:"buildup, accumulation",col:"<em>backlog of</em> orders / work",n:"<b>未処理で溜まった仕事・注文を指す</b>。"},
+ {w:"oversight",p:"n.",j:"見落とし、監督",d:["注意","完成","承認"],ex:[{e:"It was an oversight, not intentional.",t:"故意でなく見落としだった。"},{e:"Due to an oversight, the bill was unpaid.",t:"見落としで請求が未払いに。"},{e:"Government oversight is required.",t:"政府の監督が必要。"}],syn:"mistake, omission / supervision",col:"<em>oversight</em> in ~",n:"<b>「見落とし」と「監督」の正反対の2義</b>。"},
+ {w:"endorsement",p:"n.",j:"推薦、是認",d:["批判","拒否","否定"],ex:[{e:"The product got celebrity endorsement.",t:"その商品は有名人の推薦を得た。"},{e:"We seek your endorsement.",t:"あなたの支持を求める。"},{e:"The endorsement boosted sales.",t:"推薦が売上を押し上げた。"}],syn:"approval, support, backing",col:"<em>celebrity / official</em> endorsement",n:"<b>endorse (推薦する) の名詞形</b>。"},
+ {w:"conversely",p:"adv.",j:"逆に、反対に",d:["同様に","加えて","したがって"],ex:[{e:"Sales rose; conversely, costs fell.",t:"売上増、逆に費用減。"},{e:"Conversely, some prefer the old model.",t:"逆に旧型を好む人も。"},{e:"Conversely, this could backfire.",t:"逆に裏目に出る可能性も。"}],syn:"on the other hand, in contrast",col:"<em>Conversely,</em> + S V",n:"<b>対比を示す formal 語</b>。"},
+ {w:"namely",p:"adv.",j:"すなわち、つまり",d:["しかし","稀に","以前に"],ex:[{e:"One issue remains, namely cost.",t:"1つの問題、すなわちコストが残る。"},{e:"Two people, namely Tom and Sue.",t:"2人、つまりトムとスー。"},{e:"We need one thing, namely time.",t:"1つ必要、すなわち時間だ。"}],syn:"specifically, that is",col:"~, <em>namely</em> ~",n:"<b>具体例を挙げる時に使う</b>。"},
+ {w:"albeit",p:"conj.",j:"〜ではあるが",d:["なぜなら","したがって","もし"],ex:[{e:"It was successful, albeit costly.",t:"成功した、高くついたが。"},{e:"He agreed, albeit reluctantly.",t:"彼は同意した、渋々だが。"},{e:"Progress, albeit slow, was made.",t:"遅いながらも進展した。"}],syn:"although, even though",col:"~, <em>albeit</em> + 形容詞",n:"<b>although の簡潔版。発音 /ɔːlbíːɪt/</b>。"},
+ {w:"hereby",p:"adv.",j:"これにより、ここに",d:["以前に","稀に","おそらく"],ex:[{e:"I hereby resign.",t:"ここに辞職します。"},{e:"You are hereby notified.",t:"これにより通知します。"},{e:"We hereby agree to the terms.",t:"ここに条件に同意する。"}],syn:"by this means",col:"<em>hereby</em> + 動詞",n:"<b>契約書・公式文書で頻出の formal 語</b>。"},
+ {w:"thereof",p:"adv.",j:"それの、それについて",d:["これの","ここで","以前に"],ex:[{e:"The contract and terms thereof.",t:"契約とその条件。"},{e:"The building and the contents thereof.",t:"建物とその中身。"},{e:"Members and representatives thereof.",t:"会員とその代表者。"}],syn:"of that, of it",col:"~ <em>thereof</em>",n:"<b>契約書で「その〜」を指す formal 語</b>。"},
+ {w:"ascertain",p:"v.",j:"確認する、突き止める",d:["推測する","隠す","無視する"],ex:[{e:"We need to ascertain the facts.",t:"事実を確認する必要がある。"},{e:"Ascertain the cause first.",t:"まず原因を突き止めて。"},{e:"It's hard to ascertain the truth.",t:"真実を確認するのは難しい。"}],syn:"determine, find out, verify",col:"ascertain <em>the facts / cause</em>",n:"<b>find out の formal 版</b>。"},
+ {w:"explicit",p:"adj.",j:"明示的な、明確な",d:["暗黙の","曖昧な","非公式の"],ex:[{e:"Give explicit instructions.",t:"明確な指示を出して。"},{e:"The rules are explicit.",t:"規則は明確。"},{e:"He was explicit about expectations.",t:"彼は期待を明確に述べた。"}],syn:"clear, definite, precise",col:"<em>explicit</em> instructions",n:"<b>implicit (暗黙の) の対。explicitly も頻出</b>。"},
+ {w:"tangible",p:"adj.",j:"具体的な、有形の",d:["抽象的な","架空の","曖昧な"],ex:[{e:"We need tangible results.",t:"具体的な成果が必要。"},{e:"Tangible benefits attract clients.",t:"具体的利益が顧客を引きつける。"},{e:"Provide tangible evidence.",t:"具体的な証拠を提供して。"}],syn:"concrete, real, physical",col:"<em>tangible</em> results / benefits",n:"<b>intangible (無形の) の対</b>。"},
+ {w:"vital",p:"adj.",j:"極めて重要な、生命の",d:["些細な","任意の","表面的な"],ex:[{e:"Communication is vital.",t:"連絡は極めて重要。"},{e:"Vital information was shared.",t:"重要情報が共有された。"},{e:"This plays a vital role.",t:"これは重要な役割を果たす。"}],syn:"crucial, essential, critical",col:"<em>vital</em> role / information",n:"<b>vitally (極めて) も頻出</b>。"},
+ {w:"acute",p:"adj.",j:"深刻な、鋭い、急性の",d:["緩やかな","軽い","慢性の"],ex:[{e:"There's an acute shortage.",t:"深刻な不足がある。"},{e:"Acute awareness is needed.",t:"鋭い認識が必要。"},{e:"An acute problem emerged.",t:"深刻な問題が生じた。"}],syn:"severe, sharp, intense",col:"<em>acute</em> shortage / awareness",n:"<b>chronic (慢性の) の対 (医療)</b>。"},
+ {w:"vague",p:"adj.",j:"曖昧な、漠然とした",d:["明確な","具体的な","詳細な"],ex:[{e:"His answer was vague.",t:"彼の答えは曖昧だった。"},{e:"Avoid vague language.",t:"曖昧な言葉は避けて。"},{e:"I have a vague memory.",t:"漠然とした記憶がある。"}],syn:"unclear, ambiguous",col:"<em>vague</em> answer / language",n:"<b>具体性を欠く。発音 /veɪg/</b>。"},
+ {w:"abrupt",p:"adj.",j:"突然の、ぶっきらぼうな",d:["緩やかな","予定通りの","丁寧な"],ex:[{e:"An abrupt change occurred.",t:"突然の変化が起きた。"},{e:"His abrupt departure surprised us.",t:"彼の突然の退出に驚いた。"},{e:"She was abrupt on the phone.",t:"彼女は電話でそっけなかった。"}],syn:"sudden, sharp, curt",col:"<em>abrupt</em> change / departure",n:"<b>abruptly (突然) も頻出</b>。"},
+ {w:"resilient",p:"adj.",j:"回復力のある、強靭な",d:["脆い","弱い","硬直した"],ex:[{e:"A resilient economy recovers fast.",t:"強靭な経済は早く回復する。"},{e:"She is resilient under pressure.",t:"彼女は逆境に強い。"},{e:"Build a resilient system.",t:"強靭なシステムを構築して。"}],syn:"tough, adaptable, hardy",col:"<em>resilient</em> economy / system",n:"<b>resilience (回復力) も頻出</b>。"},
+ {w:"paramount",p:"adj.",j:"最重要の、最高の",d:["些細な","二次的な","任意の"],ex:[{e:"Safety is paramount.",t:"安全が最重要。"},{e:"Customer satisfaction is paramount.",t:"顧客満足が最優先。"},{e:"Quality is of paramount importance.",t:"品質は最重要だ。"}],syn:"supreme, foremost, top",col:"<em>paramount</em> importance",n:"<b>of paramount importance で頻出</b>。"},
+ {w:"abide",p:"v.",j:"従う、守る",d:["破る","無視する","拒否する"],ex:[{e:"You must abide by the rules.",t:"規則に従わねばならない。"},{e:"We abide by our contracts.",t:"契約を守る。"},{e:"Abide by the company policy.",t:"会社方針に従って。"}],syn:"comply with, follow",col:"abide <em>by</em> ~",n:"<b>abide by ~ (規則を守る) で頻出</b>。"},
+ {w:"depict",p:"v.",j:"描く、表現する",d:["隠す","破壊する","無視する"],ex:[{e:"The chart depicts growth.",t:"図は成長を示す。"},{e:"The painting depicts a city.",t:"絵は都市を描く。"},{e:"It depicts daily life.",t:"日常生活を描写する。"}],syn:"portray, illustrate",col:"depict <em>a scene / growth</em>",n:"<b>depiction (描写) も派生</b>。"},
+ {w:"enclose",p:"v.",j:"同封する、囲む",d:["公開する","開く","破棄する"],ex:[{e:"Please find the enclosed invoice.",t:"同封の請求書をご確認を。"},{e:"A fee is enclosed.",t:"料金を同封。"},{e:"The garden is enclosed by a wall.",t:"庭は壁で囲まれている。"}],syn:"include, attach",col:"<em>enclosed</em> document",n:"<b>enclosed (同封の) はビジネスメール頻出</b>。"},
+ {w:"refute",p:"v.",j:"反論する、論破する",d:["同意する","証明する","受け入れる"],ex:[{e:"He refuted the claim.",t:"彼は主張に反論した。"},{e:"Data refutes the theory.",t:"データが理論を覆す。"},{e:"She refuted the allegations.",t:"申し立てを論破した。"}],syn:"disprove, rebut",col:"refute <em>a claim / argument</em>",n:"<b>反証する。confirm の対</b>。"},
+ {w:"retain",p:"v.",j:"保持する、維持する",d:["放棄する","破棄する","売却する"],ex:[{e:"We aim to retain customers.",t:"顧客維持を目指す。"},{e:"Retain all receipts.",t:"領収書を全て保管して。"},{e:"He retained his position.",t:"彼は地位を保った。"}],syn:"keep, hold, maintain",col:"retain <em>customers / records</em>",n:"<b>retention (維持) も頻出</b>。"},
+ {w:"waive",p:"v.",j:"放棄する、免除する",d:["請求する","強制する","維持する"],ex:[{e:"The fee was waived.",t:"料金が免除された。"},{e:"We can waive the requirement.",t:"要件を免除できる。"},{e:"She waived her rights.",t:"彼女は権利を放棄した。"}],syn:"give up, forgo",col:"waive <em>a fee / requirement</em>",n:"<b>wave (振る) と発音同じ・意味違い</b>。"},
+ {w:"prevail",p:"v.",j:"普及する、勝つ",d:["消える","負ける","隠れる"],ex:[{e:"This view prevails.",t:"この見方が広まっている。"},{e:"Justice will prevail.",t:"正義は勝つ。"},{e:"Calm prevailed.",t:"平静が保たれた。"}],syn:"predominate, triumph",col:"prevail <em>over</em> ~",n:"<b>prevalent (普及した) の動詞</b>。"},
+ {w:"overhaul",p:"v.",j:"見直す、総点検する",d:["放置する","破棄する","維持する"],ex:[{e:"We overhauled the system.",t:"システムを総点検した。"},{e:"The process needs overhauling.",t:"過程の見直しが必要。"},{e:"They overhauled the engine.",t:"エンジンを整備した。"}],syn:"revamp, revise, renovate",col:"overhaul <em>a system / process</em>",n:"<b>名詞「総点検」もあり</b>。"},
+ {w:"diversify",p:"v.",j:"多様化する、分散する",d:["統一する","集中する","限定する"],ex:[{e:"Diversify your investments.",t:"投資を分散して。"},{e:"We diversified our products.",t:"製品を多様化した。"},{e:"Diversify revenue sources.",t:"収入源を分散して。"}],syn:"vary, branch out",col:"diversify <em>investments / products</em>",n:"<b>diversity (多様性) と関連</b>。"},
+ {w:"prospective",p:"adj.",j:"見込みの、将来の",d:["過去の","現在の","引退した"],ex:[{e:"A prospective client visited.",t:"見込み客が訪れた。"},{e:"Prospective buyers were interested.",t:"購入見込み客が関心を示した。"},{e:"She is a prospective employee.",t:"彼女は採用候補。"}],syn:"potential, future, likely",col:"<em>prospective</em> client / buyer",n:"<b>prospect (見込み) の形容詞</b>。"},
+ {w:"stagnant",p:"adj.",j:"停滞した、よどんだ",d:["活発な","成長する","流動的な"],ex:[{e:"Sales remain stagnant.",t:"売上は停滞したまま。"},{e:"The economy is stagnant.",t:"経済は停滞中。"},{e:"Stagnant water breeds bacteria.",t:"よどんだ水は細菌を生む。"}],syn:"stationary, sluggish",col:"<em>stagnant</em> sales / economy",n:"<b>stagnation (停滞) も派生</b>。"},
+ {w:"imminent",p:"adj.",j:"差し迫った、切迫した",d:["遠い","任意の","稀な"],ex:[{e:"A deadline is imminent.",t:"締切が迫っている。"},{e:"Change seems imminent.",t:"変化が差し迫っている。"},{e:"Danger was imminent.",t:"危険が切迫していた。"}],syn:"impending, looming",col:"<em>imminent</em> danger / deadline",n:"<b>eminent (著名な) と混同注意</b>。"},
+ {w:"eminent",p:"adj.",j:"著名な、卓越した",d:["無名の","平凡な","怪しい"],ex:[{e:"An eminent scientist spoke.",t:"著名な科学者が講演。"},{e:"She is eminent in her field.",t:"彼女はその分野で著名。"},{e:"An eminent figure attended.",t:"著名人が出席した。"}],syn:"distinguished, renowned",col:"<em>eminent</em> figure / scholar",n:"<b>imminent (差し迫った) と混同注意</b>。"},
+ {w:"lenient",p:"adj.",j:"寛大な、甘い",d:["厳格な","公平な","残酷な"],ex:[{e:"The judge was lenient.",t:"裁判官は寛大だった。"},{e:"A lenient policy applies.",t:"寛大な方針が適用される。"},{e:"He is lenient with staff.",t:"彼は社員に甘い。"}],syn:"merciful, tolerant",col:"<em>lenient</em> policy / penalty",n:"<b>stringent (厳格な) の対</b>。"},
+ {w:"verbose",p:"adj.",j:"冗長な、言葉数の多い",d:["簡潔な","明確な","沈黙の"],ex:[{e:"The report is verbose.",t:"報告書は冗長。"},{e:"Avoid verbose explanations.",t:"冗長な説明は避けて。"},{e:"His writing is verbose.",t:"彼の文章は言葉が多い。"}],syn:"wordy, long-winded",col:"<em>verbose</em> report / style",n:"<b>concise (簡潔な) の対</b>。"},
+ {w:"susceptible",p:"adj.",j:"影響を受けやすい",d:["免疫のある","強い","無関係な"],ex:[{e:"Children are susceptible to colds.",t:"子供は風邪をひきやすい。"},{e:"The system is susceptible to errors.",t:"システムは誤りやすい。"},{e:"He is susceptible to flattery.",t:"彼はおだてに弱い。"}],syn:"prone, vulnerable, liable",col:"susceptible <em>to</em> ~",n:"<b>susceptible to ~ で頻出</b>。"},
+ {w:"intermittent",p:"adj.",j:"断続的な",d:["連続的な","永久の","一定の"],ex:[{e:"Intermittent rain is expected.",t:"断続的な雨の予報。"},{e:"The signal is intermittent.",t:"信号が断続的。"},{e:"Intermittent faults occurred.",t:"断続的な障害が発生。"}],syn:"sporadic, periodic",col:"<em>intermittent</em> rain / signal",n:"<b>continuous (連続) の対</b>。"},
+ {w:"cumbersome",p:"adj.",j:"扱いにくい、煩雑な",d:["簡単な","軽い","効率的な"],ex:[{e:"The process is cumbersome.",t:"その手続きは煩雑。"},{e:"A cumbersome system slows work.",t:"煩雑なシステムは仕事を遅らせる。"},{e:"The equipment is cumbersome.",t:"その機材は扱いにくい。"}],syn:"unwieldy, awkward",col:"<em>cumbersome</em> process / procedure",n:"<b>「重くて扱いづらい」が核</b>。"},
+ {w:"streamlined",p:"adj.",j:"効率化された、合理化された",d:["複雑な","冗長な","非効率な"],ex:[{e:"A streamlined process saves time.",t:"効率化された手続きは時間を節約。"},{e:"The design is streamlined.",t:"設計は合理化されている。"},{e:"We use a streamlined system.",t:"効率化システムを使う。"}],syn:"efficient, simplified",col:"<em>streamlined</em> process / design",n:"<b>streamline (動詞) の形容詞形</b>。"},
+ {w:"compliant",p:"adj.",j:"準拠した、従順な",d:["違反した","反抗的な","独立した"],ex:[{e:"The product is compliant with rules.",t:"製品は規則に準拠。"},{e:"Stay compliant with regulations.",t:"規制に準拠し続けて。"},{e:"A compliant attitude helps.",t:"従順な態度が役立つ。"}],syn:"conforming, obedient",col:"<em>compliant</em> with ~",n:"<b>compliance (遵守) の形容詞</b>。"},
+ {w:"outset",p:"n.",j:"最初、開始",d:["終わり","中間","結果"],ex:[{e:"From the outset, it was clear.",t:"最初から明白だった。"},{e:"Set goals at the outset.",t:"開始時に目標設定を。"},{e:"At the outset of the project.",t:"プロジェクトの最初に。"}],syn:"beginning, start",col:"<em>at the outset</em>",n:"<b>from the outset (最初から) で頻出</b>。"},
+ {w:"caliber",p:"n.",j:"力量、質",d:["数量","価格","速度"],ex:[{e:"A candidate of high caliber.",t:"高い力量の候補者。"},{e:"Work of this caliber is rare.",t:"この質の仕事は稀。"},{e:"She has the caliber to lead.",t:"彼女は率いる力量がある。"}],syn:"quality, ability, standard",col:"<em>high</em> caliber",n:"<b>人材・仕事の「質・力量」</b>。"},
+ {w:"hindrance",p:"n.",j:"妨げ、障害",d:["助け","促進","利点"],ex:[{e:"It's a hindrance to progress.",t:"進歩の妨げだ。"},{e:"Remove any hindrance.",t:"あらゆる障害を除いて。"},{e:"Noise is a hindrance.",t:"騒音は妨げ。"}],syn:"obstacle, impediment",col:"<em>hindrance to</em> ~",n:"<b>hinder (妨げる) の名詞</b>。"},
+ {w:"leverage",p:"n./v.",j:"てこの力、活用する",d:["弱点","損失","負担"],ex:[{e:"Leverage your strengths.",t:"強みを活用して。"},{e:"We have leverage in talks.",t:"交渉で優位がある。"},{e:"Leverage technology for growth.",t:"成長のため技術を活用。"}],syn:"utilize, exploit / advantage",col:"leverage <em>resources / strengths</em>",n:"<b>近年ビジネスで超頻出</b>。"},
+ {w:"outlook",p:"n.",j:"見通し、展望",d:["過去","内部","結果"],ex:[{e:"The economic outlook is positive.",t:"経済見通しは前向き。"},{e:"What's the outlook for sales?",t:"売上の見通しは？"},{e:"A bright outlook ahead.",t:"明るい展望が先にある。"}],syn:"prospect, forecast, view",col:"<em>economic / positive</em> outlook",n:"<b>forecast と類義</b>。"},
+ {w:"remainder",p:"n.",j:"残り、残額",d:["全体","最初","合計"],ex:[{e:"The remainder is due Friday.",t:"残額は金曜が期限。"},{e:"Spend the remainder wisely.",t:"残りを賢く使って。"},{e:"The remainder of the year.",t:"今年の残り。"}],syn:"rest, balance, remnant",col:"<em>the remainder of</em> ~",n:"<b>remain (残る) の名詞</b>。"},
+ {w:"reciprocal",p:"adj.",j:"相互の、互恵的な",d:["一方的な","対立する","個別の"],ex:[{e:"A reciprocal agreement.",t:"互恵的な合意。"},{e:"Reciprocal benefits exist.",t:"相互利益がある。"},{e:"It's a reciprocal arrangement.",t:"相互の取り決めだ。"}],syn:"mutual, shared",col:"<em>reciprocal</em> agreement",n:"<b>reciprocate (お返しする) の形容詞</b>。"},
+ {w:"unforeseen",p:"adj.",j:"予期しない、不測の",d:["予定通りの","計画的な","明白な"],ex:[{e:"Unforeseen problems arose.",t:"予期せぬ問題が生じた。"},{e:"Due to unforeseen circumstances.",t:"不測の事態により。"},{e:"Unforeseen costs appeared.",t:"予期せぬ費用が発生。"}],syn:"unexpected, unanticipated",col:"<em>unforeseen</em> circumstances",n:"<b>foresee (予見する) の否定</b>。"},
+ {w:"forthcoming",p:"adj.",j:"来たるべき、近々の",d:["過去の","中止の","遠い"],ex:[{e:"The forthcoming event is big.",t:"来たるイベントは大規模。"},{e:"In a forthcoming report.",t:"近々の報告書で。"},{e:"The forthcoming release excites us.",t:"近々の発売が楽しみ。"}],syn:"upcoming, imminent",col:"<em>forthcoming</em> event / release",n:"<b>upcoming と類義</b>。"},
+ {w:"outstanding",p:"adj.",j:"傑出した、未払いの",d:["平凡な","完済の","劣った"],ex:[{e:"Outstanding performance was praised.",t:"傑出した業績が称賛された。"},{e:"The outstanding balance is due.",t:"未払い残高が期限。"},{e:"She did outstanding work.",t:"彼女は素晴らしい仕事をした。"}],syn:"excellent / unpaid",col:"<em>outstanding</em> performance / balance",n:"<b>「傑出」と「未払い」の2義</b>。"},
+ {w:"disposable",p:"adj.",j:"使い捨ての、自由になる",d:["再利用の","永久の","貴重な"],ex:[{e:"Disposable cups are provided.",t:"使い捨てカップを提供。"},{e:"Disposable income rose.",t:"可処分所得が増えた。"},{e:"Use disposable gloves.",t:"使い捨て手袋を使って。"}],syn:"single-use",col:"<em>disposable</em> income / products",n:"<b>disposable income (可処分所得) も頻出</b>。"},
+ {w:"upcoming",p:"adj.",j:"今度の、近々の",d:["過去の","中止の","遠い"],ex:[{e:"The upcoming meeting is important.",t:"今度の会議は重要。"},{e:"Our upcoming product launch.",t:"近々の製品発売。"},{e:"Prepare for the upcoming event.",t:"今度のイベントに備えて。"}],syn:"forthcoming, approaching",col:"<em>upcoming</em> event / meeting",n:"<b>Part7の案内文で頻出</b>。"},
+ {w:"unveil",p:"v.",j:"発表する、明らかにする",d:["隠す","破棄する","延期する"],ex:[{e:"They unveiled a new product.",t:"新製品を発表した。"},{e:"The plan was unveiled today.",t:"計画が今日公表された。"},{e:"Unveil the strategy soon.",t:"戦略を近々発表して。"}],syn:"reveal, disclose, launch",col:"unveil <em>a product / plan</em>",n:"<b>veil (覆い) を取る=公開</b>。新製品発表で頻出。"},
+ {w:"reinstate",p:"v.",j:"復職させる、復活させる",d:["解雇する","廃止する","拒否する"],ex:[{e:"He was reinstated to his role.",t:"彼は元の職に復帰した。"},{e:"The policy was reinstated.",t:"方針が復活した。"},{e:"Reinstate the original plan.",t:"元の計画を復活させて。"}],syn:"restore, reinstall",col:"reinstate <em>a policy / position</em>",n:"<b>re(再) + instate (任命)</b>。"}
+];
+
+/* ========== 文法ドリル 40問（高速回転用） ========== */
+const GRAMMAR = [
+ // 受動態
+ {q:"The new policy will be ___ next month.",o:["implement","implementing","implemented","implementation"],a:2,cat:"態",exp:"will be + 過去分詞 = 未来の受動。"},
+ {q:"All transactions are ___ by the system.",o:["recording","recorded","records","record"],a:1,cat:"態",exp:"are + 過去分詞 = 受動態。"},
+ {q:"The report has been ___ to the manager.",o:["submit","submitted","submitting","submission"],a:1,cat:"態",exp:"has been + 過去分詞 = 現在完了受動。"},
+ {q:"The decision was ___ unanimously.",o:["make","made","making","makes"],a:1,cat:"態",exp:"was + 過去分詞。make の過去分詞は made。"},
+ // 前置詞
+ {q:"The deadline is ___ Friday.",o:["on","in","at","by"],a:0,cat:"前置詞",exp:"特定の曜日には on。"},
+ {q:"Please respond ___ 24 hours.",o:["in","at","within","by"],a:2,cat:"前置詞",exp:"within = 〜以内に。"},
+ {q:"She works ___ the marketing department.",o:["on","in","at","by"],a:1,cat:"前置詞",exp:"部署内には in。"},
+ {q:"Sales increased ___ 20% this year.",o:["by","to","at","in"],a:0,cat:"前置詞",exp:"increase by = 差で増加。"},
+ {q:"The meeting starts ___ 3 p.m.",o:["on","in","at","by"],a:2,cat:"前置詞",exp:"時刻には at。"},
+ {q:"I'll be back ___ an hour.",o:["in","at","by","since"],a:0,cat:"前置詞",exp:"in + 時間 = 〜後に。"},
+ // 接続詞
+ {q:"___ the rain, the event was held.",o:["Although","Despite","However","Because"],a:1,cat:"接続詞",exp:"後ろが名詞なので前置詞 Despite。"},
+ {q:"___ it was raining, we went out.",o:["Despite","Although","Because of","Due to"],a:1,cat:"接続詞",exp:"後ろが節 (S V) なので接続詞 Although。"},
+ {q:"He left ___ he was tired.",o:["because","because of","despite","although"],a:0,cat:"接続詞",exp:"後ろが節なので接続詞 because。"},
+ {q:"___ you complete the form, submit it.",o:["After","Despite","Because of","Although"],a:0,cat:"接続詞",exp:"After + S V = 〜した後。"},
+ // to不定詞・動名詞
+ {q:"She decided ___ the offer.",o:["accept","accepting","to accept","accepted"],a:2,cat:"to不定詞",exp:"decide to do。"},
+ {q:"He avoided ___ the question.",o:["answer","to answer","answering","answered"],a:2,cat:"動名詞",exp:"avoid + 動名詞。"},
+ {q:"I suggest ___ a new approach.",o:["try","to try","trying","tried"],a:2,cat:"動名詞",exp:"suggest + 動名詞。"},
+ {q:"Don't hesitate ___ us.",o:["contact","to contact","contacting","contacted"],a:1,cat:"to不定詞",exp:"hesitate to do。"},
+ // 品詞
+ {q:"The presentation was very ___.",o:["inform","informed","informing","informative"],a:3,cat:"品詞",exp:"be + 形容詞。informative。"},
+ {q:"She responded ___ to the email.",o:["prompt","promptly","promptness","prompts"],a:1,cat:"品詞",exp:"動詞を修飾する副詞 promptly。"},
+ {q:"The new product was ___ received.",o:["enthusiastic","enthusiasm","enthusiastically","enthuse"],a:2,cat:"品詞",exp:"動詞 received を修飾する副詞。"},
+ {q:"His ___ to detail is impressive.",o:["attend","attention","attentive","attentively"],a:1,cat:"品詞",exp:"his + 名詞。attention。"},
+ // 関係詞
+ {q:"The candidate ___ was selected has experience.",o:["who","which","whose","what"],a:0,cat:"関係詞",exp:"先行詞が人なので who。"},
+ {q:"This is the report ___ I mentioned.",o:["who","which","whose","whom"],a:1,cat:"関係詞",exp:"先行詞が物なので which。"},
+ {q:"The company ___ products are popular.",o:["who","which","whose","that"],a:2,cat:"関係詞",exp:"所有格 whose。"},
+ // 仮定法
+ {q:"If I ___ rich, I would travel.",o:["am","were","be","being"],a:1,cat:"仮定法",exp:"仮定法過去 were。"},
+ {q:"___ you have questions, contact us.",o:["Should","Will","Must","Can"],a:0,cat:"仮定法",exp:"Should you = if you should の倒置。"},
+ {q:"I wish I ___ more time.",o:["have","had","having","will have"],a:1,cat:"仮定法",exp:"I wish + 過去形。"},
+ {q:"The manager recommended that the report ___ revised.",o:["is","be","was","being"],a:1,cat:"仮定法",exp:"recommend that S V (原形)。"},
+ // 比較
+ {q:"This is ___ than I expected.",o:["good","better","best","well"],a:1,cat:"比較",exp:"比較級 better + than。"},
+ {q:"She is the ___ employee in our team.",o:["good","better","best","well"],a:2,cat:"比較",exp:"最上級 the best。"},
+ // 数量・名詞
+ {q:"There are ___ chairs in the room.",o:["few","a few","little","a little"],a:1,cat:"数量",exp:"a few + 可算名詞 = いくつかの。"},
+ {q:"We have ___ time before the deadline.",o:["few","a few","little","a little"],a:3,cat:"数量",exp:"a little + 不可算名詞。"},
+ {q:"The information ___ very useful.",o:["is","are","were","have"],a:0,cat:"名詞",exp:"information は不可算、単数扱い。"},
+ // 動詞語法
+ {q:"The committee will ___ the proposal.",o:["discuss","discuss about","discuss on","discuss with"],a:0,cat:"動詞語法",exp:"discuss は他動詞、前置詞不要。"},
+ {q:"All employees must ___ the meeting.",o:["attend","attend to","attend at","attend in"],a:0,cat:"動詞語法",exp:"attend は他動詞。"},
+ {q:"Sales have ___ by 15%.",o:["raised","risen","rose","raise"],a:1,cat:"動詞語法",exp:"自動詞 rise の過去分詞 risen。"},
+ {q:"Please ___ from smoking.",o:["of","refrain","refrain from","abstain"],a:2,cat:"動詞語法",exp:"refrain from + doing。"},
+ {q:"This product is compatible ___ all systems.",o:["of","for","with","to"],a:2,cat:"前置詞",exp:"compatible with ~。"},
+ {q:"She is responsible ___ the project.",o:["of","for","to","with"],a:1,cat:"前置詞",exp:"be responsible for ~。"},
+
+ // ===== 第2弾追加：30問 =====
+ // 受動態追加
+ {q:"The new wing is currently being ___.",o:["construct","constructed","constructing","construction"],a:1,cat:"態",exp:"being + 過去分詞 = 進行形受動。"},
+ {q:"The contract should be ___ by both parties.",o:["sign","signed","signing","signature"],a:1,cat:"態",exp:"should be + 過去分詞。"},
+ {q:"The keys were ___ at the front desk.",o:["leave","left","leaving","leaves"],a:1,cat:"態",exp:"were + 過去分詞。leave-left-left。"},
+ // 時制追加
+ {q:"By next year, she ___ here for 10 years.",o:["works","worked","will have worked","is working"],a:2,cat:"時制",exp:"未来完了 will have + 過去分詞。"},
+ {q:"When I arrived, the meeting ___ already started.",o:["has","have","had","is"],a:2,cat:"時制",exp:"過去のさらに前は過去完了 had + 過去分詞。"},
+ {q:"He ___ to Paris three times.",o:["went","has been","was","gone"],a:1,cat:"時制",exp:"経験を表す現在完了 has been。"},
+ // 前置詞追加
+ {q:"The product was launched ___ September.",o:["on","in","at","by"],a:1,cat:"前置詞",exp:"月には in。"},
+ {q:"The store is ___ Main Street.",o:["on","in","at","by"],a:0,cat:"前置詞",exp:"通りには on。"},
+ {q:"Submit your application ___ the end of June.",o:["by","until","since","for"],a:0,cat:"前置詞",exp:"by = 期限。"},
+ {q:"This policy is ___ to all employees.",o:["apply","applied","applicable","applying"],a:2,cat:"品詞",exp:"be + 形容詞 applicable (適用される)。"},
+ // 接続詞追加
+ {q:"___ the weather is nice, let's eat outside.",o:["Despite","Since","Although","However"],a:1,cat:"接続詞",exp:"原因「天気が良いから」Since = because。"},
+ {q:"We waited ___ the meeting started.",o:["until","by","since","during"],a:0,cat:"接続詞",exp:"until + S V = 〜まで（継続）。"},
+ {q:"___ the budget allows, we'll proceed.",o:["Despite","As long as","Although","Because of"],a:1,cat:"接続詞",exp:"As long as = 〜である限り。条件節。"},
+ // to不定詞・動名詞追加
+ {q:"He admitted ___ the mistake.",o:["make","to make","making","made"],a:2,cat:"動名詞",exp:"admit + 動名詞。"},
+ {q:"They postponed ___ the meeting.",o:["have","to have","having","had"],a:2,cat:"動名詞",exp:"postpone + 動名詞。"},
+ {q:"She managed ___ the deadline.",o:["meet","to meet","meeting","met"],a:1,cat:"to不定詞",exp:"manage to do = 何とか〜する。"},
+ {q:"Would you mind ___ the door?",o:["close","to close","closing","closed"],a:2,cat:"動名詞",exp:"mind + 動名詞。"},
+ {q:"We look forward ___ from you.",o:["hear","to hear","to hearing","hearing"],a:2,cat:"動名詞",exp:"look forward to + 動名詞。"},
+ // 品詞追加
+ {q:"Customer satisfaction is our top ___.",o:["prior","prioritize","priority","priorities"],a:2,cat:"品詞",exp:"our + 名詞単数 priority。"},
+ {q:"The new manager is highly ___.",o:["qualify","qualified","qualification","qualifies"],a:1,cat:"品詞",exp:"be + 形容詞 (qualified = 適格な)。"},
+ {q:"The team works ___ together.",o:["effective","effectiveness","effectively","effects"],a:2,cat:"品詞",exp:"動詞 works を修飾する副詞 effectively。"},
+ // 関係詞追加
+ {q:"The year ___ we expanded was 2020.",o:["who","which","when","where"],a:2,cat:"関係詞",exp:"時の先行詞 (year) なので when。"},
+ {q:"The reason ___ he resigned is unclear.",o:["which","why","when","where"],a:1,cat:"関係詞",exp:"理由の先行詞 (reason) なので why。"},
+ // 仮定法追加
+ {q:"Had I known earlier, I ___ differently.",o:["acted","would act","would have acted","will act"],a:2,cat:"仮定法",exp:"仮定法過去完了 would have + 過去分詞。"},
+ {q:"It is essential that every employee ___ the training.",o:["attends","attend","attended","attending"],a:1,cat:"仮定法",exp:"It is essential that S V (原形)。"},
+ // 動詞語法追加
+ {q:"The CEO ___ to the press yesterday.",o:["spoke","spoke to","told","said"],a:0,cat:"動詞語法",exp:"speak to ~ = 〜に話す。"},
+ {q:"Please ___ me to the meeting.",o:["accompany","accompany to","go","follow"],a:0,cat:"動詞語法",exp:"accompany は他動詞。"},
+ {q:"She ___ her supervisor about it.",o:["consulted","consulted to","consulted with","talked"],a:0,cat:"動詞語法",exp:"consult someone = 〜に相談する（他動詞）。"},
+ {q:"He ___ the report on time.",o:["submitted","submitted to","gave","sent"],a:0,cat:"動詞語法",exp:"submit は他動詞、目的語直接取る。"},
+ // 数量・名詞追加
+ {q:"___ employees attended the workshop.",o:["A few","A little","Much","Each"],a:0,cat:"数量",exp:"A few + 可算複数名詞。"},
+
+ // ===== 第3弾追加：30問 =====
+ // 関係詞・分詞構文
+ {q:"The man ___ in the lobby is a client.",o:["wait","waits","waiting","waited"],a:2,cat:"分詞",exp:"現在分詞 waiting (能動・〜している)。"},
+ {q:"The report ___ yesterday is on your desk.",o:["submit","submitted","submitting","submission"],a:1,cat:"分詞",exp:"過去分詞 submitted (受動・〜された)。"},
+ {q:"This is the office ___ I used to work.",o:["who","which","where","when"],a:2,cat:"関係詞",exp:"場所の先行詞 (office) なので where。"},
+ {q:"___ in the morning, the package arrived safely.",o:["Ship","Shipping","Shipped","Ships"],a:2,cat:"分詞構文",exp:"過去分詞 Shipped で受動の分詞構文。"},
+ {q:"___ his busy schedule, he attended.",o:["Despite","Although","Because","Since"],a:0,cat:"前置詞",exp:"後ろが名詞句なので前置詞 Despite。"},
+ // 形容詞・副詞の使い分け
+ {q:"The team performed ___ in the competition.",o:["good","well","better","best"],a:1,cat:"品詞",exp:"動詞 performed を修飾する副詞 well。"},
+ {q:"This software is ___ different from the old one.",o:["complete","completion","completely","completes"],a:2,cat:"品詞",exp:"形容詞 different を修飾する副詞 completely。"},
+ {q:"Our new branch is ___ located.",o:["convenient","convenience","conveniently","conveniences"],a:2,cat:"品詞",exp:"動詞 located を修飾する副詞 conveniently。"},
+ {q:"The proposal needs ___ revision.",o:["careful","care","carefully","cares"],a:0,cat:"品詞",exp:"名詞 revision を修飾する形容詞 careful。"},
+ // 数量表現
+ {q:"___ of the employees were satisfied.",o:["Most","Almost","Mostly","Almostly"],a:0,cat:"数量",exp:"Most of + 複数名詞。Almost は副詞。"},
+ {q:"There is ___ information on the website.",o:["many","much","few","a few"],a:1,cat:"数量",exp:"information は不可算、much。"},
+ {q:"___ employee must complete the form.",o:["Every","All","Most","Few"],a:0,cat:"数量",exp:"Every + 単数可算名詞。"},
+ // 動詞語法（追加）
+ {q:"She ___ him to leave early.",o:["allowed","allowed to","let","made"],a:0,cat:"動詞語法",exp:"allow A to do の形。"},
+ {q:"They asked us ___ patient.",o:["be","to be","being","been"],a:1,cat:"動詞語法",exp:"ask A to do の形。"},
+ {q:"He helped me ___ the problem.",o:["solve","to solve","solving","solved"],a:0,cat:"動詞語法",exp:"help A (to) do。原形不定詞も可。"},
+ // 時制（追加）
+ {q:"By the time you arrive, I ___.",o:["leave","left","will have left","have left"],a:2,cat:"時制",exp:"By the time + 未来完了 will have + 過去分詞。"},
+ {q:"She ___ this company for 5 years before quitting.",o:["worked","has worked","had worked","is working"],a:2,cat:"時制",exp:"過去のさらに前は過去完了 had worked。"},
+ {q:"He ___ his keys yesterday.",o:["lose","lost","loses","losing"],a:1,cat:"時制",exp:"yesterday があるので過去形 lost。"},
+ // 前置詞（追加）
+ {q:"The CEO will speak ___ the conference.",o:["at","on","in","by"],a:0,cat:"前置詞",exp:"イベント・地点には at (at the conference)。"},
+ {q:"She has been studying English ___ 2018.",o:["for","since","by","during"],a:1,cat:"前置詞",exp:"since + 時点 (2018年)。for + 期間。"},
+ {q:"The store is open ___ Monday to Friday.",o:["from","at","on","by"],a:0,cat:"前置詞",exp:"from A to B。"},
+ // 接続詞（追加）
+ {q:"Take an umbrella ___ it rains.",o:["if","unless","because","although"],a:0,cat:"接続詞",exp:"if = もし〜なら。"},
+ {q:"___ you study hard, you will pass.",o:["If","Unless","Despite","Although"],a:0,cat:"接続詞",exp:"If you study hard, ~ で条件節。"},
+ {q:"He waited ___ I finished my call.",o:["until","by","since","for"],a:0,cat:"接続詞",exp:"until + S V = 〜まで（継続）。"},
+ // 比較（追加）
+ {q:"This product is ___ popular than that one.",o:["more","most","much","very"],a:0,cat:"比較",exp:"比較級 more + popular。"},
+ {q:"Sales are ___ this year than last year.",o:["high","higher","highest","highly"],a:1,cat:"比較",exp:"比較級 higher + than。"},
+ {q:"The new model is ___ as the old one.",o:["expensive","more expensive","as expensive","the most expensive"],a:2,cat:"比較",exp:"as + 形容詞 + as の同等比較。"},
+ // 仮定法（追加）
+ {q:"If I ___ you, I would accept the offer.",o:["am","was","were","be"],a:2,cat:"仮定法",exp:"仮定法過去 If I were you。"},
+ {q:"I wish I ___ more time yesterday.",o:["have","had","had had","having"],a:2,cat:"仮定法",exp:"過去の願望は I wish + 過去完了 had had。"},
+ // 関係詞（追加）
+ {q:"She is the only one ___ understood the problem.",o:["who","which","whose","what"],a:0,cat:"関係詞",exp:"先行詞が人 (one) なので who。"},
+ {q:"I don't know ___ caused the delay.",o:["who","what","which","when"],a:1,cat:"関係詞",exp:"間接疑問の主語は what (何が)。"},
+
+ // ===== 第4弾追加：15問 =====
+ {q:"The documents need ___ before Monday.",o:["review","reviewing","to reviewing","reviewed"],a:1,cat:"動名詞",exp:"need + 動名詞 = need to be done の意味（受動的必要）。"},
+ {q:"She is looking forward ___ you.",o:["to meet","to meeting","meeting","meet"],a:1,cat:"動名詞",exp:"look forward to + 動名詞。"},
+ {q:"The manager, ___ office is upstairs, is busy.",o:["who","which","whose","whom"],a:2,cat:"関係詞",exp:"所有格 whose (マネージャーの事務所)。"},
+ {q:"Neither the manager ___ the staff were informed.",o:["or","nor","and","but"],a:1,cat:"相関接続詞",exp:"neither A nor B。"},
+ {q:"Both the price ___ the quality matter.",o:["or","nor","and","but"],a:2,cat:"相関接続詞",exp:"both A and B。"},
+ {q:"Not only the price ___ the service impressed us.",o:["and","but also","or","nor"],a:1,cat:"相関接続詞",exp:"not only A but also B。"},
+ {q:"___ working overtime, he didn't finish.",o:["Despite","Although","Because","Since"],a:0,cat:"前置詞",exp:"Despite + 動名詞 (働いたにもかかわらず)。"},
+ {q:"The project was completed ahead ___ schedule.",o:["on","of","in","at"],a:1,cat:"前置詞",exp:"ahead of schedule = 予定より早く。"},
+ {q:"The report is due ___ the end of the week.",o:["by","until","since","for"],a:0,cat:"前置詞",exp:"by = 期限。"},
+ {q:"Each of the candidates ___ qualified.",o:["are","is","were","have"],a:1,cat:"主述一致",exp:"Each of ~ は単数扱い is。"},
+ {q:"The number of applicants ___ increasing.",o:["are","is","were","have"],a:1,cat:"主述一致",exp:"The number of ~ は単数扱い。"},
+ {q:"Either option ___ acceptable.",o:["are","is","were","have"],a:1,cat:"主述一致",exp:"Either + 単数名詞 は単数扱い。"},
+ {q:"He talks ___ if he owned the company.",o:["as","like","that","so"],a:0,cat:"仮定法",exp:"as if + 仮定法 = まるで〜のように。as if がセット。"},
+ {q:"It's high time we ___ a decision.",o:["make","made","making","makes"],a:1,cat:"仮定法",exp:"It's high time + 過去形 (もう〜すべき時だ)。"},
+ {q:"The faster we act, the ___ the outcome.",o:["good","better","best","well"],a:1,cat:"比較",exp:"the 比較級, the 比較級 構文。"},
+
+ // ===== 第5弾（最終）追加：4問（合計120問 達成）=====
+ {q:"The CEO, ___ with the results, praised the team.",o:["please","pleased","pleasing","pleasure"],a:1,cat:"分詞",exp:"過去分詞 pleased (満足して)。be pleased with。"},
+ {q:"___ submitting the form, you agree to the terms.",o:["By","On","For","With"],a:0,cat:"前置詞",exp:"By + 動名詞 = 〜することによって。"},
+ {q:"The new hire is responsible ___ customer relations.",o:["of","for","to","with"],a:1,cat:"前置詞",exp:"responsible for ~。"},
+ {q:"___ the budget, we cannot proceed without approval.",o:["Regarding","Despite","Although","However"],a:0,cat:"前置詞",exp:"Regarding = 〜に関して（前置詞）。"}
+];
+
+/* ========== Part2 リスニング 20問 ========== */
+const LISTEN = [
+ {q:"Where is the meeting being held?",o:["In Conference Room B.","Yesterday at 3 p.m.","Mr. Tanaka will attend."],a:0,exp:"Where（場所）には<b>場所</b>で応答。"},
+ {q:"When does the new product launch?",o:["In the marketing department.","Next Tuesday morning.","About fifty units."],a:1,exp:"When（時）には<b>時間</b>。"},
+ {q:"Who's giving the presentation today?",o:["The sales director.","About strategies.","At ten o'clock."],a:0,exp:"Who（誰）には<b>人物</b>。"},
+ {q:"How long will the training last?",o:["In the main hall.","About two hours.","Once a month."],a:1,exp:"How long（期間）には<b>期間</b>。"},
+ {q:"Why was the deadline extended?",o:["By the manager.","Because the team needed more time.","Until next Friday."],a:1,exp:"Why（理由）には<b>Because</b>。"},
+ {q:"Could you send me the report by email?",o:["I sent it yesterday.","On the third floor.","She's our new client."],a:0,exp:"依頼への間接的な肯定パターン。"},
+ {q:"What time should we leave?",o:["By taxi.","Around six thirty.","To Bangkok."],a:1,exp:"What time（何時）には<b>時刻</b>。"},
+ {q:"Have you finished the report?",o:["Not quite, but almost.","In the conference room.","It was successful."],a:0,exp:"Have you finished（完了確認）の典型応答。"},
+ {q:"Would you like to join us for lunch?",o:["I'd love to.","In the cafeteria.","About noon."],a:0,exp:"Would you like to ~?（誘い）には<b>I'd love to</b>。"},
+ {q:"How many guests are expected?",o:["At the hotel.","Around two hundred.","Last weekend."],a:1,exp:"How many（数）には<b>数字</b>。"},
+ {q:"Did you receive the contract?",o:["Yes, I'll review it.","In the file cabinet.","She signed it."],a:0,exp:"Did you receive（受領確認）。"},
+ {q:"Where should I submit this?",o:["By Friday.","To the HR department.","Two copies."],a:1,exp:"Where（場所）。"},
+ {q:"How was your trip?",o:["For three days.","Very productive, thanks.","By plane."],a:1,exp:"How was（感想）には<b>感想</b>。"},
+ {q:"Why isn't the room available?",o:["It's being renovated.","Yes, please reserve it.","About twenty people."],a:0,exp:"Why（理由）。"},
+ {q:"Could you help me with this?",o:["Sure, I'll be right there.","In the auditorium.","For the meeting."],a:0,exp:"Could you（依頼）には<b>承諾</b>。"},
+ {q:"When will the policy take effect?",o:["The CEO announced it.","Starting next month.","To improve safety."],a:1,exp:"When（時期）。"},
+ {q:"Who should I contact about billing?",o:["The accounting manager.","About three hundred dollars.","Last Tuesday."],a:0,exp:"Who（誰）。"},
+ {q:"How much does it cost?",o:["Once a year.","Fifty dollars per month.","At any branch."],a:1,exp:"How much（値段）。"},
+ {q:"Would you mind closing the window?",o:["Not at all.","It's quite warm.","From the back row."],a:0,exp:"Would you mind（依頼）への承諾 <b>Not at all</b>。"},
+ {q:"Don't you think we need more staff?",o:["Yes, we're getting busy.","In the HR department.","About 20 people."],a:0,exp:"否定疑問への賛同応答。"},
+
+ // ===== 第2弾追加：15問 =====
+ {q:"Where did you put the contract?",o:["On your desk.","Last Friday.","By the manager."],a:0,exp:"Where（場所）には<b>場所</b>。"},
+ {q:"How often do you visit the branch office?",o:["By the highway.","About once a month.","With my supervisor."],a:1,exp:"How often（頻度）には<b>頻度</b>。"},
+ {q:"Why did the shipment arrive late?",o:["From overseas.","Due to bad weather.","Three days ago."],a:1,exp:"Why（理由）に<b>Due to</b>で応答。"},
+ {q:"Aren't you joining the conference call?",o:["I'm in another meeting.","In Room 5.","About budget."],a:0,exp:"否定疑問への<b>残念ながら</b>パターン。"},
+ {q:"Should we order more printer paper?",o:["Yes, we're running low.","In the supply closet.","Last week."],a:0,exp:"Should we（提案）に<b>状況説明で同意</b>。"},
+ {q:"Whose laptop is on the table?",o:["The new intern's.","In the conference room.","Last night."],a:0,exp:"Whose（誰の）には<b>所有者</b>。"},
+ {q:"Can you recommend a good restaurant?",o:["There's one on Main Street.","At noon.","About 5 dollars."],a:0,exp:"Can you recommend（推薦依頼）には<b>場所・名前</b>。"},
+ {q:"How was the seminar yesterday?",o:["Very informative.","For three hours.","At the convention center."],a:0,exp:"How was（感想）には<b>感想</b>。"},
+ {q:"When can you start the new position?",o:["In Marketing.","Beginning of next month.","With my team."],a:1,exp:"When（時期）には<b>時期</b>。"},
+ {q:"Has the new policy been announced?",o:["Not yet.","By the CEO.","About benefits."],a:0,exp:"Has + 過去分詞（完了確認）に<b>Yes/Noで応答</b>。"},
+ {q:"Do you prefer the morning or afternoon session?",o:["Morning works better.","At the venue.","About marketing."],a:0,exp:"A or B（選択）には<b>どちらかを選ぶ</b>。"},
+ {q:"Where can I get a copy of the report?",o:["From Ms. Chen.","Yesterday afternoon.","About the budget."],a:0,exp:"Where（場所・出所）。"},
+ {q:"Would you rather meet in person or online?",o:["Online is fine.","In Conference Room A.","Next Tuesday."],a:0,exp:"Would you rather（選択）には<b>どちらかを選ぶ</b>。"},
+ {q:"Has anyone seen my keys?",o:["I think they're on your desk.","Last Friday.","About 5 dollars."],a:0,exp:"Has anyone seen（探し物）への<b>情報提供</b>。"},
+ {q:"Is the manager available now?",o:["She's in a meeting.","In her office.","Until 5 p.m."],a:0,exp:"Is ~ available（可否確認）に<b>状況説明</b>。"},
+
+ // ===== 第3弾追加：10問 =====
+ {q:"Could you tell me where the elevator is?",o:["At the end of the hall.","About ten minutes.","With my colleague."],a:0,exp:"Where（場所）の間接疑問には<b>場所</b>。"},
+ {q:"What did you think of the new product?",o:["I think it's promising.","Last Wednesday.","To the marketing team."],a:0,exp:"What do you think of（意見）には<b>意見</b>。"},
+ {q:"Has anyone scheduled the team meeting?",o:["I'll check the calendar.","In the conference room.","About sales targets."],a:0,exp:"Has anyone（確認）には<b>行動・確認の応答</b>。"},
+ {q:"How did the negotiation go?",o:["Better than expected.","At the headquarters.","With three clients."],a:0,exp:"How did ~ go（結果）には<b>感想・結果</b>。"},
+ {q:"Why don't we move the deadline?",o:["That might work.","Next Friday.","To the client."],a:0,exp:"Why don't we（提案）には<b>同意/検討</b>。"},
+ {q:"Would you like me to send you the file?",o:["That would be great.","On my computer.","Yesterday afternoon."],a:0,exp:"Would you like me to（申し出）には<b>感謝の承諾</b>。"},
+ {q:"When is the deadline for the project?",o:["End of this month.","Three team members.","In the conference room."],a:0,exp:"When（時期）には<b>時期</b>。"},
+ {q:"Who's been assigned to the new account?",o:["The senior consultant.","Last quarter.","About the budget."],a:0,exp:"Who（誰）には<b>人物</b>。"},
+ {q:"Should I make the reservation now?",o:["Yes, please do it right away.","At the new restaurant.","For six people."],a:0,exp:"Should I（確認）には<b>指示の応答</b>。"},
+ {q:"Where will the training session be held?",o:["At the headquarters.","Two days long.","About new software."],a:0,exp:"Where（場所）には<b>場所</b>。"},
+
+ // ===== 第4弾追加：2問（合計50問 達成）=====
+ {q:"How soon can you deliver the order?",o:["Within three days.","To the warehouse.","About 50 units."],a:0,exp:"How soon（どれくらいで）には<b>期間</b>。"},
+ {q:"Didn't you receive the memo?",o:["No, I must have missed it.","In the inbox.","About the schedule."],a:0,exp:"否定疑問 Didn't you ~? には<b>No + 状況説明</b>。"},
+
+ // ===== 追加：実数50到達 =====
+ {q:"What's the status of the merger?",o:["Still under review.","At the head office.","About two companies."],a:0,exp:"What's the status（状況確認）には<b>状況説明</b>。"},
+ {q:"Could you transfer my call to the manager?",o:["One moment, please.","On the second line.","About the invoice."],a:0,exp:"Could you transfer（依頼）には<b>承諾の応答</b>。"},
+ {q:"How are the renovations coming along?",o:["Almost finished.","On the top floor.","With a contractor."],a:0,exp:"How are ~ coming along（進捗確認）には<b>進捗の応答</b>。"}
+];
+
+/* ========== ストレージ ========== */
+const LS_KEY = "toeic_800pro_v1";
+const Storage = {
+  async get(k){ try{ if(window.storage?.get){ const r = await window.storage.get(k); return r ? r.value : null; } }catch(e){} try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  async set(k, v){ try{ if(window.storage?.set){ await window.storage.set(k, v); return; } }catch(e){} try{ localStorage.setItem(k, v); }catch(e){} },
+  async remove(k){ try{ if(window.storage?.delete){ await window.storage.delete(k); return; } }catch(e){} try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+let state = {
+  vocab:{ answered:0, correct:0, streak:{}, grad:{}, weakHist:{}, book:{} },
+  grammar:{ idx:0, answered:{}, correct:{}, totalTime:0, count:0, speedMode:"quick" },
+  listen:{ idx:0, answered:{}, correct:{} },
+  settings:{ voice:true, rate:0.9 }
+};
+let session = { reviewQueue:[], currentWord:null, _pickedEx:0 };
+let currentTab = "vocab";
+
+async function loadState(){
+  try{ const raw = await Storage.get(LS_KEY); if(!raw) return;
+    const p = typeof raw === "string" ? JSON.parse(raw) : raw;
+    state = Object.assign(state, p);
+  }catch(e){}
+}
+async function saveState(){
+  try{ await Storage.set(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ========== 音声 ========== */
+const synth = window.speechSynthesis;
+let voices = {en:null};
+let audioUnlocked = false;
+function loadVoices(){
+  if(!synth) return; const all = synth.getVoices(); if(!all.length) return;
+  const pick = f => all.find(f);
+  voices.en =
+    pick(v => v.lang.startsWith("en") && /\(Enhanced\)|\(Premium\)|Siri/i.test(v.name)) ||
+    pick(v => v.lang.startsWith("en") && /Neural|Natural/i.test(v.name)) ||
+    pick(v => v.lang.startsWith("en") && /Microsoft (Aria|Jenny|Guy|Davis)/i.test(v.name)) ||
+    pick(v => v.lang === "en-US" && /Google US English/i.test(v.name)) ||
+    pick(v => v.lang.startsWith("en") && /Samantha|Karen|Daniel|Alex/i.test(v.name)) ||
+    pick(v => v.lang === "en-US") || pick(v => v.lang.startsWith("en"));
+  const info = document.getElementById("voice-info");
+  if(info && voices.en){
+    info.innerHTML = `🔊 ${voices.en.name}`;
+  }
+}
+if(synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+function unlockAudio(){ if(audioUnlocked || !synth) return; const u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); audioUnlocked = true; }
+function speak(text){
+  if(!state.settings.voice || !synth || !text) return Promise.resolve();
+  if(synth.paused) synth.resume();
+  return new Promise(resolve => {
+    const isWord = text.split(/\s+/).length === 1;
+    const padded = isWord ? `${text}.` : text;
+    const u = new SpeechSynthesisUtterance(padded);
+    if(voices.en) u.voice = voices.en;
+    u.lang = "en-US"; u.rate = state.settings.rate; u.pitch = 0.95; u.volume = 1.0;
+    u.onend = () => resolve(); u.onerror = () => resolve();
+    synth.speak(u);
+  });
+}
+async function speakSeq(items){
+  if(!state.settings.voice || !synth) return;
+  synth.cancel(); await new Promise(r => setTimeout(r, 60));
+  for(const it of items){ await speak(it.text); }
+}
+
+/* ========== タブ切替 ========== */
+function switchTab(name){
+  currentTab = name;
+  document.querySelectorAll(".main-tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+  ["vocab","grammar","listen"].forEach(t => {
+    document.getElementById("tab-"+t).classList.toggle("hidden", t !== name);
+  });
+  document.getElementById("brand-tag").textContent = {vocab:"VOCAB",grammar:"DRILL",listen:"LISTEN"}[name];
+  if(name === "vocab") renderVocab();
+  else if(name === "grammar") renderGrammar();
+  else if(name === "listen") renderListen();
+}
+document.querySelectorAll(".main-tabs button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+/* ========== 単語学習 ========== */
+function vk(w){ return w.w; }
+
+function pickVocab(){
+  if(session.reviewQueue.length > 0) return session.reviewQueue.shift();
+  const pool = VOCAB;
+  const ungrad = pool.filter(w => !state.vocab.grad[vk(w)]);
+  if(ungrad.length === 0) return pool[Math.floor(Math.random() * pool.length)];
+  if(Math.random() < 0.2){
+    const grads = pool.filter(w => state.vocab.grad[vk(w)]);
+    if(grads.length > 0){
+      const c = grads[Math.floor(Math.random() * grads.length)];
+      if(!session.currentWord || c.w !== session.currentWord.w) return c;
+    }
+  }
+  let cand, tries = 0;
+  do {
+    cand = ungrad[Math.floor(Math.random() * ungrad.length)];
+    tries++;
+  } while(session.currentWord && cand.w === session.currentWord.w && tries < 10 && ungrad.length > 1);
+  return cand;
+}
+
+let vTimerInt = null, vAnswered = false;
+function startVTimer(){
+  clearInterval(vTimerInt);
+  const start = Date.now();
+  const t = document.getElementById("v-timer");
+  t.classList.remove("warn"); t.textContent = "0s";
+  vTimerInt = setInterval(()=>{
+    const s = Math.floor((Date.now() - start)/1000);
+    t.textContent = `${s}s`;
+    if(s >= 20) t.classList.add("warn");
+  }, 250);
+}
+
+function renderVocab(){
+  document.removeEventListener("click", vocabAdvance, true);
+  document.getElementById("v-total").textContent = VOCAB.length;
+  document.getElementById("v-grad").textContent = Object.keys(state.vocab.grad).length;
+  const w = pickVocab();
+  if(!w) return;
+  session.currentWord = w;
+  vAnswered = false;
+
+  const grad = Object.keys(state.vocab.grad).length;
+  document.getElementById("v-qno").textContent = `${grad} / ${VOCAB.length} 卒業`;
+  document.getElementById("word").textContent = w.w;
+  document.getElementById("pos").textContent = w.p || "";
+  document.getElementById("result").classList.remove("show");
+  document.getElementById("bookmark").classList.add("hidden");
+
+  const streak = state.vocab.streak[vk(w)] || 0;
+  for(let i=0; i<3; i++) document.getElementById("vp-"+i).classList.toggle("on", i < streak);
+
+  session._pickedEx = Math.floor(Math.random() * (w.ex||[]).length);
+
+  const opts = [{text:w.j, ok:true}, ...w.d.map(t => ({text:t, ok:false}))];
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+  const idxLabels = ["A","B","C","D"];
+  const ch = document.getElementById("choices");
+  ch.innerHTML = "";
+  opts.forEach((o,i)=>{
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = `<span class="idx">${idxLabels[i]}</span><span>${o.text}</span>`;
+    b.onclick = (e) => { e.stopPropagation(); answerVocab(o, b, w); };
+    ch.appendChild(b);
+  });
+  setTimeout(() => speak(w.w), 80);
+  startVTimer();
+}
+
+function answerVocab(opt, btn, w){
+  if(vAnswered) return;
+  vAnswered = true;
+  clearInterval(vTimerInt);
+  state.vocab.answered++;
+
+  document.querySelectorAll("#choices .choice").forEach(b => {
+    b.disabled = true;
+    if(b.querySelector("span:last-child").textContent === w.j) b.classList.add("correct");
+  });
+
+  let graduated = false;
+  if(!opt.ok){
+    btn.classList.add("wrong");
+    state.vocab.streak[vk(w)] = 0;
+    state.vocab.weakHist[vk(w)] = (state.vocab.weakHist[vk(w)] || 0) + 1;
+    delete state.vocab.grad[vk(w)];
+    session.reviewQueue.unshift(w);
+  } else {
+    state.vocab.correct++;
+    state.vocab.streak[vk(w)] = (state.vocab.streak[vk(w)] || 0) + 1;
+    if(state.vocab.streak[vk(w)] >= 3){
+      state.vocab.grad[vk(w)] = Date.now();
+      delete state.vocab.streak[vk(w)];
+      graduated = true;
+    }
+  }
+
+  document.getElementById("verdict").className = "verdict " + (opt.ok ? "ok" : "ng");
+  document.getElementById("verdict-text").textContent = opt.ok ? "✓ Correct" : "✗ Incorrect";
+  document.getElementById("verdict-meaning").textContent = `${w.w} ・ ${w.j}`;
+
+  const cur = graduated ? 3 : (state.vocab.streak[vk(w)] || 0);
+  for(let i=0; i<3; i++){
+    const pip = document.getElementById("sp-"+i); pip.className = "pip";
+    if(i < cur) pip.classList.add("on");
+  }
+  document.getElementById("streak-msg").textContent = graduated ? "🎓 卒業！" : (opt.ok ? `あと ${3-cur} 回で卒業` : "リセット");
+  document.getElementById("streak-msg").className = "msg" + (graduated ? " grad" : "");
+
+  const bm = document.getElementById("bookmark");
+  bm.classList.remove("hidden");
+  bm.classList.toggle("on", !!state.vocab.book[vk(w)]);
+  bm.onclick = (e) => {
+    e.stopPropagation();
+    if(state.vocab.book[vk(w)]) delete state.vocab.book[vk(w)];
+    else state.vocab.book[vk(w)] = Date.now();
+    bm.classList.toggle("on", !!state.vocab.book[vk(w)]);
+    saveState();
+  };
+
+  const exList = document.getElementById("ex-list");
+  exList.innerHTML = "";
+  (w.ex||[]).forEach((ex,i)=>{
+    const row = document.createElement("div");
+    row.className = "exline";
+    row.innerHTML = `<button class="miniplay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></button><div class="body"><div class="en">${ex.e}</div><div class="ja">${ex.t}</div></div>`;
+    row.querySelector("button").onclick = (e) => { e.stopPropagation(); speak(ex.e); };
+    exList.appendChild(row);
+  });
+  document.getElementById("r-syn").innerHTML = w.syn || "—";
+  document.getElementById("r-col").innerHTML = w.col || "—";
+  document.getElementById("r-note").innerHTML = w.n || "";
+
+  document.getElementById("result").classList.add("show");
+  document.getElementById("v-grad").textContent = Object.keys(state.vocab.grad).length;
+
+  const picked = (w.ex||[])[session._pickedEx];
+  speakSeq([
+    {text: opt.ok ? (graduated ? "Graduated!" : "Correct") : "Incorrect"},
+    picked ? {text: picked.e} : null
+  ].filter(Boolean));
+
+  saveState();
+  setTimeout(()=>{ document.addEventListener("click", vocabAdvance, true); }, 400);
+}
+
+function vocabAdvance(e){
+  const skip = e.target.closest("button, .toggle, .settings select, .main-tabs button");
+  if(skip) return;
+  if(currentTab !== "vocab") return;
+  e.preventDefault(); e.stopPropagation();
+  document.removeEventListener("click", vocabAdvance, true);
+  if(synth) synth.cancel();
+  renderVocab();
+}
+
+document.getElementById("voice").onchange = (e) => { state.settings.voice = e.target.checked; if(!e.target.checked && synth) synth.cancel(); saveState(); };
+document.getElementById("rate").onchange = (e) => { state.settings.rate = parseFloat(e.target.value); saveState(); };
+document.getElementById("reset-v").onclick = async () => {
+  if(!confirm("全学習記録をリセットします。よろしいですか？")) return;
+  await Storage.remove(LS_KEY); location.reload();
+};
+document.getElementById("replay").onclick = (e) => { e.stopPropagation(); if(session.currentWord) speak(session.currentWord.w); };
+
+/* ========== 高速文法ドリル ========== */
+let gTimerInt = null, gAnswered = false, gStartTime = 0, gAutoNextTimer = null;
+
+const SPEED_LIMITS = { quick: 10, normal: 20, study: 9999 };
+
+function startGTimer(){
+  clearInterval(gTimerInt);
+  const limit = SPEED_LIMITS[state.grammar.speedMode];
+  gStartTime = Date.now();
+  const t = document.getElementById("g-timer");
+  const bar = document.getElementById("g-bar");
+  gTimerInt = setInterval(()=>{
+    const elapsed = (Date.now() - gStartTime) / 1000;
+    const remain = Math.max(0, limit - elapsed);
+    t.textContent = remain.toFixed(1);
+    const pct = (remain / limit) * 100;
+    bar.style.width = pct + "%";
+    bar.className = "fill";
+    if(remain < limit * 0.3) bar.classList.add("warn");
+    if(remain < limit * 0.15) bar.classList.add("danger");
+    t.className = "drill-timer";
+    if(remain < limit * 0.3) t.classList.add("warn");
+    if(remain <= 0 && !gAnswered && state.grammar.speedMode !== "study"){
+      // タイムアップ＝不正解扱い
+      timeoutGrammar();
+    }
+  }, 50);
+}
+
+function renderGrammar(){
+  document.removeEventListener("click", grammarAdvance, true);
+  clearTimeout(gAutoNextTimer);
+  updateGrammarStats();
+  const i = state.grammar.idx;
+  const q = GRAMMAR[i];
+  if(!q) return;
+  gAnswered = !!(i in state.grammar.answered);
+  document.getElementById("g-qno").textContent = `Q ${i+1} / ${GRAMMAR.length}`;
+  document.getElementById("g-sentence").innerHTML = q.q.replace("___", `<span class="drill-blank">___</span>`);
+
+  const opts = document.getElementById("g-opts");
+  opts.innerHTML = "";
+  const idxLabels = ["A","B","C","D"];
+  q.o.forEach((opt, idx) => {
+    const b = document.createElement("button");
+    b.className = "drill-opt";
+    b.innerHTML = `<span class="idx">${idxLabels[idx]}</span><span>${opt}</span>`;
+    b.onclick = () => answerGrammar(idx);
+    if(gAnswered){
+      b.disabled = true;
+      if(idx === q.a) b.classList.add("correct");
+      if(state.grammar.answered[i] === idx && idx !== q.a) b.classList.add("wrong");
+    }
+    opts.appendChild(b);
+  });
+
+  const exp = document.getElementById("g-explain");
+  if(gAnswered){
+    exp.innerHTML = `<span class="cat">${q.cat}</span>${q.exp}`;
+    exp.classList.add("show");
+    document.getElementById("g-next-hint").classList.remove("hidden");
+    // 制限なしモード以外で自動次へ
+    if(state.grammar.speedMode !== "study"){
+      gAutoNextTimer = setTimeout(nextGrammar, 2200);
+    }
+    setTimeout(()=>{ document.addEventListener("click", grammarAdvance, true); }, 300);
+    // バー満タンで止める
+    document.getElementById("g-bar").style.width = "100%";
+    document.getElementById("g-bar").className = "fill";
+    document.getElementById("g-timer").textContent = "—";
+    document.getElementById("g-timer").className = "drill-timer";
+  } else {
+    exp.classList.remove("show");
+    document.getElementById("g-next-hint").classList.add("hidden");
+    startGTimer();
+  }
+}
+
+function timeoutGrammar(){
+  if(gAnswered) return;
+  gAnswered = true;
+  clearInterval(gTimerInt);
+  const i = state.grammar.idx;
+  const q = GRAMMAR[i];
+  state.grammar.answered[i] = -1; // タイムアウト
+  delete state.grammar.correct[i];
+
+  document.querySelectorAll("#g-opts .drill-opt").forEach((b, j) => {
+    b.disabled = true;
+    if(j === q.a) b.classList.add("correct");
+  });
+  const exp = document.getElementById("g-explain");
+  exp.innerHTML = `<span class="cat" style="background:var(--accent-red)">時間切れ</span><span class="cat">${q.cat}</span>${q.exp}`;
+  exp.classList.add("show");
+  document.getElementById("g-next-hint").classList.remove("hidden");
+  updateGrammarStats();
+  saveState();
+  gAutoNextTimer = setTimeout(nextGrammar, 2500);
+  setTimeout(()=>{ document.addEventListener("click", grammarAdvance, true); }, 300);
+}
+
+function answerGrammar(idx){
+  if(gAnswered) return;
+  gAnswered = true;
+  clearInterval(gTimerInt);
+  const elapsed = (Date.now() - gStartTime) / 1000;
+  const i = state.grammar.idx;
+  const q = GRAMMAR[i];
+  state.grammar.answered[i] = idx;
+  if(idx === q.a){
+    state.grammar.correct[i] = true;
+    state.grammar.totalTime += elapsed;
+    state.grammar.count++;
+  } else {
+    delete state.grammar.correct[i];
+  }
+
+  document.querySelectorAll("#g-opts .drill-opt").forEach((b, j) => {
+    b.disabled = true;
+    if(j === q.a) b.classList.add("correct");
+    if(j === idx && j !== q.a) b.classList.add("wrong");
+  });
+
+  const exp = document.getElementById("g-explain");
+  const timeNote = idx === q.a ? ` <span style="color:var(--muted);font-size:11px">(${elapsed.toFixed(1)}秒)</span>` : "";
+  exp.innerHTML = `<span class="cat">${q.cat}</span>${q.exp}${timeNote}`;
+  exp.classList.add("show");
+  document.getElementById("g-next-hint").classList.remove("hidden");
+  updateGrammarStats();
+  saveState();
+
+  // 自動次へ
+  if(state.grammar.speedMode !== "study"){
+    gAutoNextTimer = setTimeout(nextGrammar, idx === q.a ? 1400 : 2400);
+  }
+  setTimeout(()=>{ document.addEventListener("click", grammarAdvance, true); }, 300);
+}
+
+function nextGrammar(){
+  clearTimeout(gAutoNextTimer);
+  document.removeEventListener("click", grammarAdvance, true);
+  if(state.grammar.idx < GRAMMAR.length - 1){
+    state.grammar.idx++;
+    saveState();
+    renderGrammar();
+  } else {
+    // 終了画面（簡易）
+    document.getElementById("g-sentence").innerHTML = `<div style="padding:20px"><h2 style="font-size:20px;margin:0 0 8px">🎉 完走</h2><p style="font-size:13px;color:var(--muted)">${GRAMMAR.length}問終了。「最初から」で再挑戦できます。</p></div>`;
+    document.getElementById("g-opts").innerHTML = "";
+    document.getElementById("g-explain").classList.remove("show");
+    document.getElementById("g-next-hint").classList.add("hidden");
+  }
+}
+
+function grammarAdvance(e){
+  const skip = e.target.closest("button, .main-tabs button");
+  if(skip) return;
+  if(currentTab !== "grammar") return;
+  e.preventDefault(); e.stopPropagation();
+  nextGrammar();
+}
+
+function updateGrammarStats(){
+  const answered = Object.keys(state.grammar.answered).length;
+  const correct = Object.values(state.grammar.correct).filter(v => v).length;
+  const wrong = answered - correct;
+  document.getElementById("g-total").textContent = answered;
+  document.getElementById("g-correct").textContent = correct;
+  document.getElementById("g-wrong").textContent = wrong;
+  document.getElementById("g-avg").textContent = state.grammar.count > 0 ? (state.grammar.totalTime / state.grammar.count).toFixed(1) + "s" : "—";
+  document.getElementById("g-acc-banner").textContent = answered > 0 ? Math.round(100*correct/answered) + "%" : "—";
+}
+
+document.querySelectorAll("#drill-speed button").forEach(b => {
+  b.onclick = () => {
+    state.grammar.speedMode = b.dataset.mode;
+    document.querySelectorAll("#drill-speed button").forEach(x => x.classList.toggle("on", x === b));
+    saveState();
+    if(!gAnswered) renderGrammar();
+  };
+});
+document.getElementById("g-prev").onclick = () => {
+  if(state.grammar.idx > 0){
+    state.grammar.idx--;
+    saveState();
+    renderGrammar();
+  }
+};
+document.getElementById("g-restart").onclick = () => {
+  if(!confirm("文法ドリルの記録をクリアして最初からやり直しますか？")) return;
+  state.grammar = { idx:0, answered:{}, correct:{}, totalTime:0, count:0, speedMode:state.grammar.speedMode };
+  saveState();
+  renderGrammar();
+};
+
+/* ========== リスニング ========== */
+let lAnswered = false;
+function renderListen(){
+  updateListenStats();
+  const i = state.listen.idx;
+  const q = LISTEN[i];
+  if(!q) return;
+  session.currentLQ = q;
+  lAnswered = false; // 自動進行方式：常に未回答からスタート
+  document.getElementById("l-qno-stat").textContent = `${i+1}/${LISTEN.length}`;
+  document.getElementById("l-result").classList.remove("show");
+  document.getElementById("l-script").classList.remove("show");
+
+  const ch = document.getElementById("l-choices");
+  ch.innerHTML = "";
+  const idxLabels = ["A","B","C"];
+  q.o.forEach((opt, idx) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = `<span class="idx">${idxLabels[idx]}</span><span>${opt}</span>`;
+    b.onclick = (e) => { e.stopPropagation(); answerListen(idx); };
+    ch.appendChild(b);
+  });
+}
+
+async function playListenQuestion(){
+  if(!session.currentLQ) return;
+  const q = session.currentLQ;
+  synth?.cancel();
+  await new Promise(r => setTimeout(r, 100));
+  await speak(q.q);
+  await new Promise(r => setTimeout(r, 400));
+  for(let i=0; i<q.o.length; i++){
+    await speak(`${["A","B","C"][i]}. ${q.o[i]}`);
+    await new Promise(r => setTimeout(r, 300));
+  }
+}
+
+function answerListen(idx){
+  if(lAnswered) return;
+  lAnswered = true;
+  const i = state.listen.idx;
+  const q = LISTEN[i];
+  state.listen.answered[i] = idx;
+  if(idx === q.a) state.listen.correct[i] = true;
+  else delete state.listen.correct[i];
+
+  // 回答した瞬間に音声を即停止
+  synth?.cancel();
+
+  // 選択肢に正誤を一瞬だけ表示
+  document.querySelectorAll("#l-choices .choice").forEach((b, j) => {
+    b.disabled = true;
+    if(j === q.a) b.classList.add("correct");
+    if(j === idx && j !== q.a) b.classList.add("wrong");
+  });
+
+  updateListenStats();
+  saveState();
+
+  // 解説・スクリプトは表示せず、自動で次の問題へ進む
+  setTimeout(() => {
+    synth?.cancel();
+    if(state.listen.idx < LISTEN.length - 1){
+      state.listen.idx++;
+      saveState();
+      renderListen();
+    } else {
+      // 最終問題なら完了表示
+      document.getElementById("l-verdict").className = "verdict ok";
+      document.getElementById("l-verdict-text").textContent = "🎉 全問終了";
+      document.getElementById("l-result").classList.add("show");
+      document.getElementById("l-script").innerHTML = "";
+      document.getElementById("l-explain").innerHTML = "お疲れさまでした。最初の問題に戻るには下のボタンを使ってください。";
+    }
+  }, 600);
+}
+
+function listenAdvance(e){
+  const skip = e.target.closest("button, .main-tabs button");
+  if(skip) return;
+  if(currentTab !== "listen") return;
+  e.preventDefault(); e.stopPropagation();
+  document.removeEventListener("click", listenAdvance, true);
+  synth?.cancel();
+  if(state.listen.idx < LISTEN.length - 1){
+    state.listen.idx++;
+    saveState();
+    renderListen();
+  }
+}
+
+function updateListenStats(){
+  const total = Object.keys(state.listen.answered).length;
+  const correct = Object.values(state.listen.correct).filter(v => v).length;
+  document.getElementById("l-total").textContent = total;
+  document.getElementById("l-correct").textContent = correct;
+  document.getElementById("l-wrong").textContent = total - correct;
+  document.getElementById("l-acc-banner").textContent = total > 0 ? Math.round(100*correct/total) + "%" : "—";
+}
+
+document.getElementById("l-play").onclick = playListenQuestion;
+document.getElementById("l-replay").onclick = playListenQuestion;
+document.getElementById("l-script-btn").onclick = () => {
+  document.getElementById("l-script").classList.toggle("show");
+};
+
+/* ========== 起動 ========== */
+document.getElementById("startBtn").onclick = async () => {
+  unlockAudio();
+  document.getElementById("primer").classList.add("hidden");
+  document.getElementById("voice").checked = state.settings.voice;
+  document.getElementById("rate").value = String(state.settings.rate);
+  // 速度モードボタン反映
+  document.querySelectorAll("#drill-speed button").forEach(b => b.classList.toggle("on", b.dataset.mode === state.grammar.speedMode));
+  renderVocab();
+};
+
+(async () => { await loadState(); })();
+
+/* ========== セルフダウンロード ========== */
+document.getElementById("download-btn").onclick = () => {
+  try {
+    // ページ全体の HTML を文字列化
+    const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+    // 学習データを除去するため、シンプルにそのまま出力（state は localStorage 経由）
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) {
+    alert("ダウンロードに失敗しました: " + e.message);
+  }
+};
+</script>
+</body>
+</html>
